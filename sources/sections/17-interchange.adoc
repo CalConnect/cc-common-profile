@@ -1,0 +1,36 @@
+[[interchange]]
+== Requirements on a profile interchange service
+
+=== General
+
+A profile interchange service is a service by which a client obtains the resources of _profiles_ (<<term-profile>>) from a directory and updates them. This clause states the basic requirements that such a service shall meet so that the model of this document is served without loss. The protocol by which a service meets the requirements, the authentication of the client and of the subject of a profile, and the policy by which the directory decides what a client may read or write are not specified by this document.
+
+=== Requirements
+
+A profile interchange service shall:
+
+* address each resource of a _profile_ by its `uid` (<<identifiers>>) and accept a request that names a resource by that `uid`;
+
+* serve each resource in the JSON-LD representation of <<jsonld>>, in whatever form the directory stores the resource;
+
+* serve a document that carries the identifier of every resource that the document refers to, so that a client is able to request each of them;
+
+* serve the resources of one _profile_ separately from one another, so that a client is able to request the _PersonalName_ (<<personal-information>>) and the means of contact (<<contact>>) of a person without requesting the _PersonalInformation_ of the person;
+
+* state, with each resource that it serves, the date and time at which the resource was last updated;
+
+* refuse a request for a resource that the subject of the profile has not consented to disclose to the client, and refuse it in a manner that does not reveal whether the resource exists;
+
+* preserve the `uid` of a resource across an update of the content of the resource;
+
+* preserve the _Validity_ (<<data-types>>) of an _AffiliationRole_ (<<affiliation>>) and of a _Relationship_ (<<relationships>>) across an update, and not remove a role or a relationship whose _Validity_ has ended unless the subject of the profile asks for its removal; and
+
+* record the `verifiedBy` and the `verifiedOn` of a _Verification_ (<<qualification>>) when it changes the `status` of the _Verification_, and not change the `status` to a value other than `self-declared` without a statement of the party that made the verification.
+
+=== Resolution of a profile
+
+A client that holds the `uid` of a _Person_ (<<profile>>) resolves the _profile_ by requesting the document of the _Person_ and then the documents that it refers to. A service may answer a request with several documents together. A response that carries several documents shall identify each document by its `uid`.
+
+=== Relation to CardDAV
+
+CardDAV, as specified in <<RFC6352>>, synchronizes vCards between a client and a server. A service that meets this clause serves the information that CardDAV serves, which is the contact data of persons, and in addition the _Validity_ (<<data-types>>) of an _AffiliationRole_ (<<affiliation>>), the _Availability_ (<<availability>>) and the several _AffiliationDisplay_ instances (<<display>>) of a person, which a vCard is unable to carry (<<annex-a>>).

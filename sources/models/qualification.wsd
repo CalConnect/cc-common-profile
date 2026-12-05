@@ -9,6 +9,7 @@ class Organization {
 class Qualification {
   +uid: Uid
   +name: InternationalizedString
+  +awardedOn: DateTime
 }
 
 class QualificationScheme {
@@ -19,6 +20,9 @@ class QualificationScheme {
 }
 
 class QualificationRequirement {
+  +identifier: String
+  +description: InternationalizedString
+  +optional: Boolean
 }
 
 class ComplianceSpecification {
@@ -27,10 +31,25 @@ class ComplianceSpecification {
   +description: InternationalizedString
 }
 
+class Evidence {
+  +uri: Uri
+  +description: InternationalizedString
+}
+
+class Verification {
+  +status: VerificationStatus
+  +verifiedBy: Uid
+  +verifiedOn: DateTime
+}
+
 Qualification "1" o-- "1..*" Organization : awardingOrganizations >
 Qualification "1" o-- "1..*" QualificationScheme : schemes >
+QualificationScheme "1" o-- "1" Organization : owner >
 QualificationScheme "1" o-- "0..*" Qualification : qualifications >
 QualificationScheme "1" *-- "0..*" QualificationRequirement
-QualificationScheme "1" *-- "0..*" ComplianceSpecification
+QualificationScheme "1" o-- "0..*" ComplianceSpecification
+QualificationRequirement "1" o-- "0..*" ComplianceSpecification : satisfiedBy >
+Qualification "1" *-- "0..*" Evidence
+Qualification "1" *-- "0..1" Verification
 
 @enduml

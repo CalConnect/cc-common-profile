@@ -14,11 +14,17 @@ The _PersonalInformation_ class has the following attributes:
 
 `gender`:: The gender of the person, as a _Gender_ (<<data-types>>). The cardinality is `[0..1]`.
 
-`biography`:: A biography of the person, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
+`pronouns`:: The pronouns by which the person asks to be addressed, each an _InternationalizedString_ (<<data-types>>), such as `he/him` or `they/them`. The cardinality is `[0..*]`. The order of the values is the order of preference of the person, and the first value is the preferred one.
+
+`biography`:: A biography of the person, as an _InternationalizedString_. The cardinality is `[0..1]`.
 
 `spokenLanguages`:: The languages spoken by the person, each stated as a _LocaleInfo_ (<<data-types>>) whose `language` is the language spoken. The cardinality is `[0..*]`. The order of the values is the order of proficiency of the person, the most proficient language first.
 
+`interests`:: The _personal interests_ (<<term-personal-interest>>) of the person, each a _QuestionAndAnswer_ (<<data-types>>) whose `question` names the interest and whose `answer` states it. The cardinality is `[0..*]`.
+
 `photos`:: Photographs of the person, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is the order of preference of the person, and the first value is the preferred photograph.
+
+`location`:: The place at which the person is located, as a _GeographicLocation_ (<<data-types>>). The cardinality is `[0..1]`. The place at which the person can be reached is stated by a _LocatingAddress_ (<<contact>>); the `location` states the place as a position and a time zone.
 
 `memorableDates`:: The _MemorableDate_ (<<data-types>>) of the person. The cardinality is `[0..*]`.
 
@@ -30,6 +36,10 @@ The _PersonalName_ is a resource in its own right. The structured name model of 
 
 A _MemorableDate_ (<<data-types>>) commemorates a date of the person. The date of birth and the date of a marriage or of another anniversary are each recorded as a _MemorableDate_, and the `description` states which date is commemorated. Where the person or the directory does not disclose the year of a date of birth, the `date` is given with its year unspecified, as specified in <<ISO8601-2>>.
 
+=== Pronouns
+
+The `pronouns` state how the person asks to be addressed in a language. They are distinct from the `gender`: the `gender` states the sex of the person, and the `pronouns` state the words with which a text in a given language refers to the person. A profile states the `pronouns` without stating the `gender`, and the reverse.
+
 === Sensitive information
 
-The `gender`, the `memorableDates`, the `photos` and the `biography` are personal data whose disclosure is subject to the consent of the person in many jurisdictions. They are grouped in the _PersonalInformation_ and are held apart from the means of contact (<<contact>>), so that a directory is able to serve the means of contact of a person without serving the _personal information_ of the person (<<privacy>>).
+The `gender`, the `memorableDates`, the `photos`, the `biography`, the `interests` and the `pronouns` are personal data whose disclosure is subject to the consent of the person in many jurisdictions. They are grouped in the _PersonalInformation_ and are held apart from the means of contact (<<contact>>), so that a directory is able to serve the means of contact of a person without serving the _personal information_ of the person (<<privacy>>).

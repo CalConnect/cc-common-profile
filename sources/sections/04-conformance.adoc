@@ -3,7 +3,7 @@
 
 === Model conformance
 
-An implementation conforms to the model of this document if it is able to represent every class and every attribute of <<modelling>> to <<publication>> with the types and the cardinalities that are stated for them, and if it preserves the identifiers of the resources of a _profile_ (<<term-profile>>).
+An implementation conforms to the model of this document if it is able to represent every class and every attribute of <<modelling>> to <<relationships>> with the types and the cardinalities that are stated for them, and if it preserves the identifiers of the resources of a _profile_ (<<term-profile>>).
 
 A specialization of the model conforms to this document if it adds classes and attributes, narrows a cardinality, restricts the permitted values of an attribute, or re-types an attribute to a subtype of its type, and if it does not widen a cardinality, does not admit values outside the permitted values of an attribute, does not remove a mandatory attribute and does not rename a class or an attribute of this document.
 
@@ -19,9 +19,13 @@ A document conforms to the JSON-LD representation of this document if:
 
 * each member that <<members>> defines for the class of a resource is used with the meaning and the value shape that are stated for it; and
 
-* each date and time is a representation of <<ISO8601-1>>, each language code is a code of <<ISO639>>, each script code is a code of <<ISO15924>>, and each conversion system code is a code of <<ISO24229>>.
+* each date and time is a representation of <<ISO8601-1>> or <<ISO8601-2>>, each language code is a code of <<ISO639>>, each script code is a code of <<ISO15924>>, each conversion system code is a code of <<ISO24229>>, each recurrence rule is a value specified in <<RFC5545>>, and each geographic position is a `geo` URI specified in <<RFC5870>>.
 
 A JSON-LD processor conforms to this document if, given such a document, it expands the document to the vocabulary that <<contexts>> defines without loss of the members that <<members>> defines.
+
+=== Interchange service conformance
+
+A profile interchange service conforms to this document if it meets every requirement of <<interchange>>.
 
 === vCard interoperability
 

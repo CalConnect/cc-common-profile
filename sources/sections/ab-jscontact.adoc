@@ -4,7 +4,7 @@
 
 === General
 
-This annex states the correspondence between the members of a JSContact card, as specified in <<RFC9553>>, and the elements of the _Common Profile_. JSContact is a data model and a JSON format for contact data that is designed to cover the same data as vCard. The _Common Profile_ differs from JSContact in two respects: the _Common Profile_ is a set of linked documents in which the affiliation, the role and the organization are resources of their own, where a JSContact card is one document; and the _Common Profile_ states the _validity_ (<<term-validity>>) of each _affiliation role_ (<<term-affiliation-role>>), which a JSContact card does not.
+This annex states the correspondence between the members of a JSContact card, as specified in <<RFC9553>>, and the elements of the _Common Profile_. JSContact is a data model and a JSON format for contact data that is designed to cover the same data as vCard. The _Common Profile_ differs from JSContact in two respects: the _Common Profile_ is a set of linked documents in which the affiliation, the role and the organization are resources of their own, where a JSContact card is one document; and the _Common Profile_ states the _Validity_ (<<term-validity>>) of each _affiliation role_ (<<term-affiliation-role>>) and of each _Relationship_ (<<relationships>>), which a JSContact card does not.
 
 <<table-jscontact>> gives the correspondence of each member of a JSContact card. A member of a JSContact card that the table does not list has no counterpart in the _Common Profile_.
 
@@ -31,14 +31,15 @@ This annex states the correspondence between the members of a JSContact card, as
 | `media` | `PersonalInformation.photos` (<<personal-information>>) for an image that depicts the person.
 | `links` | A `Website` (<<contact>>) for each value.
 | `localizations` | The _LocalizedString_ values of an _InternationalizedString_ (<<data-types>>) for each language other than the main language.
-| `personalInfo` | `PersonalInformation.biography` (<<personal-information>>), where the kind of the information is a biographical text.
+| `personalInfo` | `PersonalInformation.biography` (<<personal-information>>) where the kind of the personal information is a biographical text, and an element of `PersonalInformation.interests` where the kind is an interest.
+| `speakToAs` | The `pronouns` of the _PersonalInformation_ (<<personal-information>>). The grammatical gender that JSContact carries in the same object has no counterpart: the `gender` of the _PersonalInformation_ states the sex of the person and not the gender by which the person asks to be addressed.
+| `relatedTo` | A _Relationship_ (<<relationships>>) for each related card. The relation kinds of JSContact map to the values of _RelationshipType_ (<<relationship-type>>) where a value exists for the kind.
+| `keywords` | `Person.keywords` (<<profile>>).
+| `notes` | `Person.notes` (<<profile>>).
+| `cryptoKeys` | `Person.publicKeys` (<<profile>>) for a key that the subject publishes (<<data-types>>).
 | `language` | The default locale of the directory, which a _LocalizedString_ without a `locale` takes (<<data-types>>).
-| `relatedTo` | The subject of the document of the series on relationships.
-| `speakToAs` | Not retained. The grammatical gender and the pronouns by which a person asks to be addressed have no counterpart in this document; the `gender` of the _PersonalInformation_ states the sex of the person and not the gender by which the person asks to be addressed.
 | `directories` | Not retained.
 | `calendars`, `schedulingAddresses` | Not retained. The two members serve scheduling and are not properties of a directory of profiles.
-| `cryptoKeys` | Not retained. The subject is treated under privacy and security considerations (<<privacy>>).
-| `keywords`, `notes` | Not retained.
 | `created`, `updated` | Not retained.
 | `version`, `prodId` | Not retained.
 |===

@@ -17,9 +17,9 @@ A class diagram states with a filled diamond that a class is composed of instanc
 
 === Resources and embedded objects
 
-The model distinguishes resources from embedded objects. A _resource_ is an instance of a class that has a `uid` attribute: the _Person_ (<<profile>>), the _Affiliation_ and the _AffiliationRole_ (<<affiliation>>), the _Organization_ (<<organization>>), the _Qualification_ and the _QualificationScheme_ (<<qualification>>), the _AffiliationDisplay_ (<<display>>) and the _PersonalName_ (<<structured-names>>). A resource has an identity that is independent of the resource that refers to it. It can be retrieved, updated and granted access to separately from any other resource, and it can be referred to from several resources, which allows an organization to be recorded once and referred to from every affiliation role that is held in it.
+The model distinguishes resources from embedded objects. A _resource_ is an instance of a class that has a `uid` attribute: the _Person_ (<<profile>>), the _Affiliation_ and the _AffiliationRole_ (<<affiliation>>), the _Organization_ (<<organization>>), the _Relationship_ (<<relationships>>), the _Qualification_, the _QualificationScheme_ and the _ComplianceSpecification_ (<<qualification>>), the _AffiliationDisplay_ (<<display>>) and the _PersonalName_ (<<structured-names>>). A resource has an identity that is independent of the resource that refers to it. It can be retrieved, updated and granted access to separately from any other resource, and it can be referred to from several resources, which allows an organization to be recorded once and referred to from every affiliation role that is held in it.
 
-An _embedded object_ is an instance of a class that has no `uid` attribute: the _PersonalInformation_ (<<personal-information>>), each specialization of the _Contact_ (<<contact>>), the _Validity_, the _Availability_ and the _MemorableDate_ (<<data-types>>). An embedded object belongs to the one resource that carries it and has no identity apart from it.
+An _embedded object_ is an instance of a class that has no `uid` attribute: the _PersonalInformation_ (<<personal-information>>), each specialization of the _Contact_ (<<contact>>), the _Validity_, the _Availability_, the _MemorableDate_, the _GeographicLocation_, the _PublicKey_ and the _QuestionAndAnswer_ (<<data-types>>), the _QualificationRequirement_, the _Evidence_ and the _Verification_ (<<qualification>>). An embedded object belongs to the one resource that carries it and has no identity apart from it.
 
 [[identifiers]]
 === Identifiers
@@ -50,6 +50,10 @@ A _Validity_ states the period during which the information that carries it appl
 === Context-dependent information
 
 Information that depends on the context in which a person is known is recorded on the _AffiliationRole_ and not on the _Person_. The title, the organizational unit, the means of contact and the availability of a person belong to the role in which the person is reached, and the _Person_ carries only the information that holds irrespective of any affiliation. A person who holds two positions in one organization is reachable under two sets of contact information, and a person who was employed by an organization until a given date keeps that affiliation role, with its validity, beside the roles that the person holds at present.
+
+=== Statements and their verification
+
+The model distinguishes a statement that the subject of a _profile_ (<<term-profile>>) makes from the verification of that statement by another party. A _Qualification_ (<<qualification>>) is the statement; its _Evidence_ supports the statement with a document, and its _Verification_ records which party has determined that the statement holds, by which method and on which date. A consumer that relies on a statement reads its _Verification_ before it relies on the statement.
 
 === Relationship to other models
 

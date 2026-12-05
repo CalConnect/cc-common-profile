@@ -8,7 +8,7 @@ This annex gives the documents of one _personal profile_ (<<term-personal-profil
 
 === Personal profile
 
-The document of the _Person_ (<<profile>>) carries the identifier of the _PersonalName_, the _PersonalInformation_ without the name, and the identifiers of the _Affiliation_ resources of the person. The person has no means of contact that holds irrespective of a position; the means of contact of the person are carried by the current position.
+The document of the _Person_ (<<profile>>) carries the identifier of the _PersonalName_, the _PersonalInformation_ without the name, and the identifiers of the _Affiliation_ and _Relationship_ resources of the person. The person has no means of contact that holds irrespective of a position; the means of contact of the person are carried by the current position.
 
 [source,json]
 ----
@@ -18,13 +18,22 @@ The document of the _Person_ (<<profile>>) carries the identifier of the _Person
   "name": "https://nist.gov/directory/harold.booth/name",
   "personalInformation": {
     "@type": "PersonalInformation",
+    "pronouns": [ "he/him" ],
     "spokenLanguages": [
       { "language": "en" },
       { "language": "fr" }
-    ]
+    ],
+    "location": {
+      "@type": "GeographicLocation",
+      "timeZone": "America/New_York"
+    }
   },
   "affiliations": [
-    "https://nist.gov/directory/harold.booth/affiliation/nist"
+    "https://nist.gov/directory/harold.booth/affiliation/nist",
+    "https://nist.gov/directory/harold.booth/affiliation/study"
+  ],
+  "relationships": [
+    "https://nist.gov/directory/harold.booth/relationship/jane-doe"
   ]
 }
 ----
@@ -64,7 +73,7 @@ The document of the _Affiliation_ (<<affiliation>>) carries the identifiers of t
 
 === Affiliation roles
 
-The current position names the group in which it is held. Its _Validity_ (<<data-types>>) has no `validTo`, which states that the position is held at present. The _PhoneNumber_ of the position carries an _Availability_ (<<availability>>) that states one period during which the person takes calls.
+The current position names the group in which it is held. Its _Validity_ (<<data-types>>) has no `validTo`, which states that the position is held at present. The _PhoneNumber_ of the position carries an _Availability_ (<<availability>>) that states one period of office hours, the _recurrence rule_ (<<term-recurrence-rule>>) that repeats it on every weekday until the end of the following year, the time zone within which the values are understood, and the exclusion of one public holiday.
 
 [source,json]
 ----
@@ -88,7 +97,9 @@ The current position names the group in which it is held. Its _Validity_ (<<data
         {
           "@type": "Availability",
           "availableDates": [ "2026-12-07T09:00:00-05:00/2026-12-07T17:00:00-05:00" ],
-          "availableExclusions": [ "2026-12-07T12:00:00-05:00/2026-12-07T13:00:00-05:00" ]
+          "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20271231T000000Z",
+          "availableExclusions": [ "2026-12-25T00:00:00-05:00/2026-12-26T00:00:00-05:00" ],
+          "timeZone": "America/New_York"
         }
       ]
     }
@@ -196,9 +207,56 @@ The two _AffiliationDisplay_ instances (<<display>>) render the same _Affiliatio
 }
 ----
 
+=== Relationship
+
+A _Relationship_ (<<relationships>>) is a document of its own that names the other person by the `uid` of the _Person_ that represents that person. The example states that the other person is a colleague of the subject.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/relationship",
+  "@id": "https://nist.gov/directory/harold.booth/relationship/jane-doe",
+  "kind": "colleague",
+  "other": "https://nist.gov/directory/jane.doe"
+}
+----
+
+=== Period of study
+
+A period of study is an _Affiliation_ (<<affiliation>>) of the kind `education` (<<affiliation-kind>>) whose _AffiliationRole_ carries the program attended. The _Validity_ of the role states the period.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliation",
+  "@id": "https://nist.gov/directory/harold.booth/affiliation/study",
+  "kind": "education",
+  "roles": [
+    "https://nist.gov/directory/harold.booth/affiliation/study/physics"
+  ]
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@id": "https://nist.gov/directory/harold.booth/affiliation/study/physics",
+  "title": "Student of physics",
+  "organizations": [
+    "https://example.org/university"
+  ],
+  "validity": {
+    "@type": "Validity",
+    "validFrom": "2004-09-01",
+    "validTo": "2008-06-30"
+  }
+}
+----
+
 === Qualification
 
-A _Qualification_ (<<qualification>>) names the organizations that granted it and the _QualificationScheme_ instances under which it was granted. The identifiers of this example are those of a directory of the organization that grants the qualification.
+A _Qualification_ (<<qualification>>) names the organizations that granted it and the _QualificationScheme_ instances under which it was granted. It carries the _Evidence_ that supports it and the _Verification_ that a party has made of it. The identifiers of the examples are those of a directory of the organization that grants the qualification.
 
 [source,json]
 ----
@@ -206,12 +264,36 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
   "@context": "https://commonprofile.org/jsonld/profile/qualification",
   "@id": "https://example.org/directory/jane.doe/qualification/pmp",
   "name": "Project Management Professional",
+  "fieldOfStudy": "Project management",
+  "awardedOn": "2024-11-20",
   "awardingOrganizations": [
     "https://example.org/organization"
   ],
   "schemes": [
     "https://example.org/qualification-scheme/pmp"
-  ]
+  ],
+  "evidence": [
+    {
+      "@type": "Evidence",
+      "uri": "https://example.org/certificates/1234567.pdf",
+      "mediaType": "application/pdf",
+      "description": "Certificate number 1234567.",
+      "issuedBy": "https://example.org/organization",
+      "issuedOn": "2024-11-20",
+      "validity": {
+        "@type": "Validity",
+        "validFrom": "2024-11-20",
+        "validTo": "2027-11-20"
+      }
+    }
+  ],
+  "verification": {
+    "@type": "Verification",
+    "status": "verified-by-issuer",
+    "verifiedBy": "https://example.org/organization",
+    "verifiedOn": "2025-01-15",
+    "method": "Confirmation through the register of the issuer."
+  }
 }
 ----
 
@@ -222,6 +304,7 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
   "@id": "https://example.org/qualification-scheme/pmp",
   "name": "Project Management Professional",
   "description": "Certification of project management competence.",
+  "owner": "https://example.org/organization",
   "logos": [
     {
       "@type": "Image",
@@ -229,8 +312,31 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
       "mediaType": "image/png"
     }
   ],
+  "requirements": [
+    {
+      "@type": "QualificationRequirement",
+      "identifier": "R1",
+      "description": "The candidate has passed the examination.",
+      "optional": false,
+      "satisfiedBy": [
+        "https://example.org/compliance-specification/pmp-examination"
+      ]
+    }
+  ],
   "complianceSpecifications": [
     "https://example.org/compliance-specification/pmp-examination"
   ]
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/complianceSpecification",
+  "@id": "https://example.org/compliance-specification/pmp-examination",
+  "name": "Project management examination",
+  "description": "The examination that the scheme prescribes.",
+  "type": "examination",
+  "specifiedBy": "https://example.org/specifications/pmp-examination"
 }
 ----

@@ -54,11 +54,15 @@ include::sections/12-qualification.adoc[]
 
 include::sections/13-publication.adoc[]
 
-include::sections/14-display.adoc[]
+include::sections/14-relationships.adoc[]
 
-include::sections/15-jsonld.adoc[]
+include::sections/15-display.adoc[]
 
-include::sections/16-privacy.adoc[]
+include::sections/16-jsonld.adoc[]
+
+include::sections/17-interchange.adoc[]
+
+include::sections/18-privacy.adoc[]
 
 include::sections/aa-vcard.adoc[]
 
@@ -69,5 +73,9 @@ include::sections/ac-iso19115.adoc[]
 include::sections/ad-examples.adoc[]
 
 include::sections/ae-use-cases.adoc[]
+
+include::sections/af-xml.adoc[]
+
+include::sections/ag-vformat.adoc[]
 
 include::sections/99-bibliography.adoc[]

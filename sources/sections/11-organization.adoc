@@ -34,10 +34,39 @@ The _OrganizationalInformation_ is an embedded object of the _Organization_. It 
 
 `description`:: A description of the organization, as an _InternationalizedString_. The cardinality is `[0..1]`.
 
-`type`:: The kind of the organization, as a `String`, such as `company`, `government agency`, `university`, `institute`, `division` or `group`. The cardinality is `[0..1]`. A controlled vocabulary of the kinds of organizations is the subject of further study.
+`type`:: The kind of the organization, as an _OrganizationType_ (<<organization-type>>). The cardinality is `[0..1]`.
 
 `logo`:: The logos of the organization, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is the order of preference of the organization, and the first value is the preferred logo.
 
+`location`:: The place at which the organization is located, as a _GeographicLocation_ (<<data-types>>). The cardinality is `[0..1]`.
+
+[[organization-type]]
+=== OrganizationType
+
+An _OrganizationType_ is an enumeration whose values state the kind of an organization. <<table-organization-types>> gives the values.
+
+[[table-organization-types]]
+.Values of the _OrganizationType_ enumeration
+[cols="32%,68%",options="header"]
+|===
+| Value | Kind of organization
+
+| `company` | An organization that carries on a business.
+| `government` | A body of a state or of a subdivision of a state.
+| `intergovernmental-organization` | An organization established by agreement between states.
+| `non-governmental-organization` | An organization that is established independently of states and carries on a public purpose.
+| `not-for-profit` | An organization that does not distribute its surplus to its members.
+| `university` | An institution of higher education.
+| `research-institute` | An institution whose purpose is research.
+| `standards-body` | An organization that develops standards.
+| `division` | A part of an organization that is itself recorded as an _Organization_ (<<organization>>).
+| `group` | A part of a _division_ that is itself recorded as an _Organization_.
+| `other` | An organization of another kind.
+|===
+
+The values `division` and `group` name the place of an organization in the hierarchy of an _organization_ (<<organizational-hierarchy>>) and not its purpose. An organization that is a division of a company is typed `division`.
+
+[[organizational-hierarchy]]
 === Organizational hierarchy
 
 The `parent` of an _Organization_ states the hierarchy of organizations from the organization upwards. The chain of `parent` values, followed from an organization to its `parent`, to the `parent` of its `parent` and so on, reaches the root of the hierarchy, unless an _Organization_ records no `parent` before the root is reached.

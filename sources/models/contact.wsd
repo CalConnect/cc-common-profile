@@ -32,6 +32,8 @@ class Website {
 class Availability {
   +availableDates: DateTime[1..*]
   +availableExclusions: DateTime[0..*]
+  +timeZone: IanaTimeZoneName
+  +recurrence: RecurrenceRule
 }
 
 Contact <|-- Email

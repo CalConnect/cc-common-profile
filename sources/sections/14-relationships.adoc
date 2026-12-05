@@ -1,0 +1,62 @@
+[[relationships]]
+== Relationships
+
+=== General
+
+.Relationship
+image::relationship.png[]
+
+A _Relationship_ represents a _relationship_ (<<term-relationship>>): the relation between the subject of a _personal profile_ (<<term-personal-profile>>) and another _person_ (<<term-person>>). The _Relationship_ is a resource of the _Person_ (<<profile>>). It states the relation from the subject to the other person. The other person is referred to by the `uid` of the _Person_ that represents that person, whether the directory that holds that _Person_ is the directory that holds the subject or another directory.
+
+=== Relationship
+
+The _Relationship_ class has the following attributes:
+
+`uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the relationship within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`kind`:: The kind of the relation, as a _RelationshipType_ (<<relationship-type>>). The cardinality is `[1]`.
+
+`other`:: The other person, as the `uid` of the _Person_ that represents that person. The cardinality is `[1]`.
+
+`description`:: A description of the relation, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
+
+`validity`:: The _Validity_ (<<data-types>>) of the relation, which states the period during which the relation holds. The cardinality is `[0..1]`.
+
+[[relationship-type]]
+=== RelationshipType
+
+A _RelationshipType_ is an enumeration whose values state the relation of the other person to the subject. <<table-relationship-types>> gives the values.
+
+[[table-relationship-types]]
+.Values of the _RelationshipType_ enumeration
+[cols="24%,76%",options="header"]
+|===
+| Value | The other person is
+
+| `parent` | A parent of the subject.
+| `child` | A child of the subject.
+| `sibling` | A sibling of the subject.
+| `spouse` | The spouse of the subject.
+| `partner` | The partner of the subject, in a relation that is not a marriage.
+| `relative` | A relative of the subject of another kind.
+| `guardian` | A guardian of the subject.
+| `ward` | A ward of the subject.
+| `colleague` | A colleague of the subject.
+| `manager` | A manager of the subject.
+| `subordinate` | A subordinate of the subject.
+| `assistant` | An assistant of the subject.
+| `contact` | A person whom the subject names as a contact, and who is none of the foregoing.
+| `co-resident` | A person who shares a household with the subject.
+| `friend` | A friend of the subject.
+| `other` | A person who stands in a relation of another kind to the subject.
+|===
+
+=== Reciprocal relationships
+
+The `kind` states the relation of the other person to the subject: the value `parent` states that the other person is a parent of the subject. Each of the following pairs of values states a relation and its reciprocal: `parent` and `child`, `guardian` and `ward`, `manager` and `subordinate`.
+
+The reciprocal of a _Relationship_ is the _Relationship_ that the other person holds to the subject. The reciprocal is stated by the _Person_ that represents the other person, and a directory does not infer it: where the subject states `parent` in respect of another person, the _Person_ of that other person states `child` in respect of the subject only where that person's profile states the relation.
+
+=== Disclosure
+
+A _Relationship_ states a relation between two persons and is personal data of both (<<privacy>>). The `validity` of a _Relationship_ allows a relation that has ended to be removed from the _profile_ by an end date while the record of the relation is kept, where the law that applies to the directory requires its retention.

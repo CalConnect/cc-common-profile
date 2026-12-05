@@ -1,6 +1,12 @@
 [[publication]]
 == Publication
 
-The _Publication_ represents a _publication_ (<<term-publication>>): a bibliographic item of which the person is an author, an editor or another contributor.
+The _Publication_ represents a _publication_ (<<term-publication>>): a bibliographic item of which the person is an author, an editor or another contributor. The _Publication_ is carried by the _Person_ (<<profile>>).
 
-The _Publication_ class carries no attribute of its own. A _Publication_ is denoted by the _BibliographicItem_ of <<CC6900>> that describes the bibliographic item, and the _Person_ (<<profile>>) refers to that _BibliographicItem_ by its identifier. The bibliographic description of a publication, which includes its contributors and the contribution of each, is thereby given once in the bibliographic model and is not restated in the _profile_ (<<term-profile>>).
+The _Publication_ class has the following attribute:
+
+`item`:: The _BibliographicItem_ of <<CC6900>> that describes the bibliographic item, identified by the identifier of that _BibliographicItem_. The cardinality is `[1]`.
+
+The _BibliographicItem_ describes the publication once, for every _profile_ (<<term-profile>>) that refers to it. It carries the contributors of the publication and the contribution of each, so that the _Person_ is not stated again as the contributor of its own _Publication_.
+
+The identifier of the `item` is written as a `Uri`. A DOI is written in the form that resolves it, as `https://doi.org/10.6028/…`.

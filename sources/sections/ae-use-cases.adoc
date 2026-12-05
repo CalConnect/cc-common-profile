@@ -14,6 +14,14 @@ A university, a government agency or an institute publishes the directory of its
 
 A directory of medical practitioners states the hours during which each practitioner receives patients. The hours are an _Availability_ (<<availability>>) of the _PhoneNumber_ or of the _LocatingAddress_ (<<contact>>) through which the practitioner receives patients. A reader who searches for the nearest practitioner whose office is open at the time of the search obtains the practitioners whose `availableDates` include the time of the search and whose `availableExclusions` do not.
 
+=== Directory of practitioners with verified qualifications
+
+A licensing authority publishes the directory of the practitioners whom it licenses. Each _Qualification_ (<<qualification>>) of a practitioner carries the _Evidence_ that supports it, the _Verification_ whose `status` states that the authority confirmed it, and the _QualificationScheme_ whose _QualificationRequirement_ instances state what the license requires. A reader who searches the directory for practitioners whose license is in force obtains the practitioners whose _Qualification_ has a _Verification_ whose `status` is `verified-by-issuer` and whose _Validity_ applies at the time of the search.
+
+=== Contacts of a household
+
+An employer records, for each member of the staff, the persons whom the employer is to contact in an emergency. Each such person is the `other` of a _Relationship_ (<<relationships>>) whose `kind` states the relation of that person to the member of the staff, such as `spouse`, `parent` or `contact`. The _Relationship_ refers to the _Person_ (<<profile>>) of the other person by its `uid`, so that the employer requests the means of contact of that person when it needs them and holds nothing about that person at other times.
+
 === Customer relationship management
 
 A customer relationship management system records the customers of an organization as _Person_ instances and the organizations that the customers belong to as _Organization_ instances. The _AffiliationRole_ of a customer states the position through which the customer is the contact of the organization for a purpose, and the `contacts` of the role carry the means of contact that serve that purpose. When the customer changes position, the former role ends with a `validTo` and the new role begins, and the record of the customer keeps both.

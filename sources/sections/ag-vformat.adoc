@@ -1,0 +1,67 @@
+[[annex-g]]
+[appendix,obligation=informative]
+== vFormat representation
+
+=== General
+
+This annex states how the model is represented in the text form of vCard and iCalendar, which this document calls vFormat. vFormat is specified in <<RFC6350>> and <<RFC5545>>: a document is a sequence of content lines, a content line is a property name, optional parameters and a value separated by colons, a long line is folded, and a component is delimited by a `BEGIN` line and an `END` line. The JSON-LD representation of <<jsonld>> is the reference serialization of the model. This annex shows that the model is representable in vFormat without loss; the normative grammar of the vFormat representation is published with the model and is not reproduced here.
+
+=== Components
+
+Each resource of a _profile_ (<<term-profile>>) is a component. <<table-vformat-components>> gives the component of each class of resource and the properties that carry its attributes. The value of a property is the value of the attribute. A property that carries several values is repeated. A property whose value is a reference carries the `uid` of the resource that it refers to.
+
+[[table-vformat-components]]
+.Components and properties of the vFormat representation
+[cols="22%,37%,41%",options="header"]
+|===
+| Component | Properties | Attributes carried
+
+| `BEGIN:PERSON` | `UID`, `NAME`, `PRONOUNS`, `BIRTHDAY`, `ANNIVERSARY`, `LANG`, `GENDER`, `PHOTO`, `BIO`, `INTEREST`, `KEYWORD`, `NOTE`, `PUBLICKEY`, `GEO`, `TZ`, `CONTACT`, `AFFILIATION`, `RELATIONSHIP`, `QUALIFICATION`, `PUBLICATION` | The attributes of the _Person_ (<<profile>>) and of its _PersonalInformation_ (<<personal-information>>); `NAME` carries the `name` of the _PersonalInformation_, `BIRTHDAY` and `ANNIVERSARY` its `memorableDates`, `GEO` and `TZ` its `location`, and `INTEREST` its `interests` as `question` and `answer` separated by a semicolon
+| `BEGIN:AFFILIATION` | `UID`, `KIND`, `DESCRIPTION`, `ROLE` | The attributes of the _Affiliation_ (<<affiliation>>)
+| `BEGIN:ROLE` | `UID`, `TITLE`, `DEPARTMENT`, `ORG`, `VALIDFROM`, `VALIDTO`, `MEMORABLE-DATE`, `CONTACT` | The attributes of the _AffiliationRole_ (<<affiliation>>); `ORG` is repeated in the order of `organizations`
+| `BEGIN:ORGANIZATION` | `UID`, `NAME`, `LEGAL-NAME`, `ABBREV-NAME`, `DESCRIPTION`, `TYPE`, `LOGO`, `GEO`, `TZ`, `PARENT`, `MEMORABLE-DATE`, `CONTACT` | The attributes of the _Organization_ (<<organization>>) and of its _OrganizationalInformation_
+| `BEGIN:RELATIONSHIP` | `UID`, `KIND`, `RELATED`, `DESCRIPTION`, `VALIDFROM`, `VALIDTO` | The attributes of the _Relationship_ (<<relationships>>); `RELATED` carries the `other`
+| `BEGIN:QUALIFICATION` | `UID`, `NAME`, `DESCRIPTION`, `FIELD`, `AWARDED-ON`, `ORG`, `SCHEME`, `EVIDENCE`, `VERIFICATION` | The attributes of the _Qualification_ (<<qualification>>); `EVIDENCE` carries the `uri` of an _Evidence_ and `VERIFICATION` the `status`, the `verifiedBy`, the `verifiedOn` and the `method` of a _Verification_ separated by semicolons
+| `BEGIN:SCHEME` | `UID`, `NAME`, `DESCRIPTION`, `OWNER`, `LOGO`, `REQUIREMENT`, `COMPLIANCE` | The attributes of the _QualificationScheme_ (<<qualification>>); `REQUIREMENT` carries the `identifier`, the `description` and the `optional` of a _QualificationRequirement_ separated by semicolons
+| `BEGIN:COMPLIANCE` | `UID`, `NAME`, `DESCRIPTION`, `TYPE`, `SPECIFIED-BY` | The attributes of the _ComplianceSpecification_ (<<qualification>>)
+| `BEGIN:DISPLAY` | `UID`, `AFFILIATION`, `ORG` | The attributes of the _AffiliationDisplay_ (<<display>>); `ORG` is repeated in the order of `organizations`
+| `BEGIN:CONTACT` | `EMAIL`, `TEL`, `IMPP`, `PROFILEID`, `ADR`, `URL`, `DESCRIPTION`, `AVAILABILITY` | The attributes of a specialization of the _Contact_ (<<contact>>); `TEL` carries the `country` as a parameter and the `number` as its value
+| `BEGIN:AVAILABILITY` | `AVAILABLE`, `UNAVAILABLE`, `RRULE`, `TZID` | The attributes of the _Availability_ (<<availability>>); `AVAILABLE` and `UNAVAILABLE` carry intervals as specified in <<ISO8601-1>>
+|===
+
+=== Parameters
+
+A property whose value is a localized text carries the parameters `LANGUAGE`, `SCRIPT` and `TRANSLITERATION` with the values of the _LocaleInfo_ (<<data-types>>) of the text. A localized text in several locales is a property repeated once for each locale. The `MEDIATYPE` parameter of the properties `PHOTO`, `LOGO` and `PUBLICKEY` carries the `mediaType` of the _Image_ or of the _PublicKey_. The `KIND` parameter of `PUBLICKEY` carries the `kind` of the _PublicKey_.
+
+=== Example
+
+The following fragment represents in vFormat the _Person_ of the example of <<annex-d>>, with one means of contact, and the current _AffiliationRole_ of the same example. The lines are shown unfolded.
+
+[source]
+----
+BEGIN:PERSON
+UID:https://nist.gov/directory/harold.booth
+NAME:https://nist.gov/directory/harold.booth/name
+PRONOUNS:he/him
+LANG:en
+LANG:fr
+TZ:America/New_York
+AFFILIATION:https://nist.gov/directory/harold.booth/affiliation/nist
+RELATIONSHIP:https://nist.gov/directory/harold.booth/relationship/jane-doe
+BEGIN:CONTACT
+TEL;COUNTRY=US:tel:+1-301-555-0100
+BEGIN:AVAILABILITY
+AVAILABLE:2026-12-07T09:00:00-05:00/2026-12-07T17:00:00-05:00
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20271231T000000Z
+TZID:America/New_York
+END:AVAILABILITY
+END:CONTACT
+END:PERSON
+
+BEGIN:ROLE
+UID:https://nist.gov/directory/harold.booth/affiliation/nist/stvm
+TITLE:Computer Scientist
+ORG:https://nist.gov/groups/stvm
+VALIDFROM:2015-03-01
+END:ROLE
+----

@@ -2,8 +2,10 @@
 
 !include style.uml.inc
 
-class Organization {
+class Affiliation {
   +uid: Uid
+  +kind: AffiliationKind
+  +description: InternationalizedString
 }
 
 class AffiliationRole {
@@ -11,9 +13,8 @@ class AffiliationRole {
   +department: InternationalizedString
 }
 
-class Affiliation {
+class Organization {
   +uid: Uid
-  +description: InternationalizedString
 }
 
 class Validity {
@@ -32,6 +33,8 @@ class Contact {
 class Availability {
   +availableDates: DateTime[1..*]
   +availableExclusions: DateTime[0..*]
+  +timeZone: IanaTimeZoneName
+  +recurrence: RecurrenceRule
 }
 
 Affiliation "1" *-- "0..*" AffiliationRole
