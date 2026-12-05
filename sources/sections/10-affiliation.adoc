@@ -14,11 +14,34 @@ The _Affiliation_ class has the following attributes:
 
 `uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the affiliation within the directory, as a `Uid`. The cardinality is `[1]`.
 
+`kind`:: The kind of the association, as an _AffiliationKind_ (<<affiliation-kind>>). The cardinality is `[0..1]`.
+
 `description`:: A description of the association, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
 
 `roles`:: The _AffiliationRole_ held by the person in the affiliation. The cardinality is `[0..*]`. The order of the values is not significant.
 
 The _Affiliation_ carries the description of the association. Every fact that depends on the position held is carried by an _AffiliationRole_, in accordance with the separation of the person, the role and the organization (<<context-dependent>>).
+
+[[affiliation-kind]]
+=== AffiliationKind
+
+An _AffiliationKind_ is an enumeration whose values state the kind of an association of a person with organizations. <<table-affiliation-kinds>> gives the values.
+
+[[table-affiliation-kinds]]
+.Values of the _AffiliationKind_ enumeration
+[cols="28%,72%",options="header"]
+|===
+| Value | Kind of association
+
+| `employment` | The person works for the organizations under a contract of employment.
+| `contract` | The person provides services to the organizations under a contract other than a contract of employment.
+| `education` | The person studies, or studied, at the organizations.
+| `membership` | The person is a member of the organizations without working or studying there.
+| `volunteering` | The person works for the organizations without remuneration.
+| `other` | An association of another kind.
+|===
+
+An affiliation of the kind `education` states a period of study. Its _AffiliationRole_ carries the program attended as the `title` and the institution as the `organizations`. A degree that the institution granted at the end of the period of study is a _Qualification_ (<<qualification>>) and not an _AffiliationRole_.
 
 === AffiliationRole
 

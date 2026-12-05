@@ -1,0 +1,99 @@
+[[annex-f]]
+[appendix,obligation=informative]
+== XML representation
+
+=== General
+
+This annex states how the model is represented in XML. The representation follows the pattern of xCard, as specified in <<RFC6351>>: one XML element stands for each instance of a class, the attributes of the class are child elements, and a text is an element whose content is the text and whose attributes state its locale. The JSON-LD representation of <<jsonld>> is the reference serialization of the model. This annex shows that the model is representable in XML without loss; the normative schema of the XML representation is published with the model and is not reproduced here.
+
+=== Elements
+
+<<table-xml-elements>> gives the XML element of each class. The name of an element is the name of its class with a lower-case initial letter, as `affiliationRole`. The attribute of a class whose name in <<modelling>> to <<relationships>> is `x` is a child element named `x`. An attribute that holds several values is represented by repeating the child element. A reference to a resource is written as an empty element of the class of the resource that carries only the attribute `uid`.
+
+[[table-xml-elements]]
+.XML elements of the classes
+[cols="30%,35%,35%",options="header"]
+|===
+| XML element | Attribute | Kind of content
+
+| `personalProfile` | `uid` | Attribute of type `xsd:anyURI`, mandatory
+| `personalProfile` | `personalInformation`, `contacts`, `affiliations`, `relationships`, `qualifications`, `publications`, `keywords`, `notes`, `publicKeys` | Child elements
+| `personalInformation` | `name`, `gender`, `pronouns`, `biography`, `spokenLanguages`, `interests`, `photos`, `location`, `memorableDates` | Child elements
+| `affiliation` | `uid`, `kind`, `description`, `roles` | Attribute and child elements
+| `affiliationRole` | `uid`, `title`, `department`, `organizations`, `validity`, `memorableDates`, `contacts` | Attribute and child elements
+| `organization` | `uid`, `name`, `legalName`, `abbreviation`, `description`, `type`, `logo`, `location`, `parent`, `contacts`, `memorableDates` | Attribute and child elements
+| `relationship` | `uid`, `kind`, `other`, `description`, `validity` | Attribute and child elements
+| `qualification` | `uid`, `name`, `description`, `fieldOfStudy`, `awardedOn`, `awardingOrganizations`, `schemes`, `evidence`, `verification` | Attribute and child elements
+| `qualificationScheme` | `uid`, `name`, `description`, `logos`, `owner`, `requirements`, `complianceSpecifications` | Attribute and child elements
+| `complianceSpecification` | `uid`, `name`, `description`, `type`, `specifiedBy` | Attribute and child elements
+| `affiliationDisplay` | `uid`, `affiliation`, `organizations` | Attribute and child elements
+| `email`, `phoneNumber`, `presenceMessaging`, `locatingAddress`, `website` | The attributes of the class | Child elements
+| `availability` | `availableDates`, `availableExclusions`, `timeZone`, `recurrence` | Child elements
+| `validity` | `validFrom`, `validTo` | Child elements
+| `memorableDate` | `date`, `description` | Child elements
+| `image` | `uri`, `mediaType` | Child elements
+| `geographicLocation` | `geo`, `timeZone` | Child elements
+| `publicKey` | `uri`, `mediaType`, `data`, `kind` | Child elements
+| `questionAndAnswer` | `question`, `answer` | Child elements
+| `qualificationRequirement` | `identifier`, `description`, `optional`, `satisfiedBy` | Child elements
+| `evidence` | `uri`, `mediaType`, `description`, `issuedBy`, `issuedOn`, `validity` | Child elements
+| `verification` | `status`, `verifiedBy`, `verifiedOn`, `method`, `validity` | Child elements
+|===
+
+=== Text, date and time, and enumeration values
+
+A _LocalizedString_ is an element whose content is the text, whose attribute `xml:lang` carries the `language` and, where given, the `script` as a language tag specified in <<RFC5646>>, and whose attribute `transliteration` carries the `transliteration`. An _InternationalizedString_ is a sequence of such elements. Where the attribute is named `x`, the elements are named `x`.
+
+A `DateTime` is the content of its element, as a representation specified in <<ISO8601-1>> or <<ISO8601-2>>. A `Boolean` is the content `true` or `false`. The value of an enumeration is the content of its element.
+
+=== Example
+
+The following fragment represents in XML the _personal profile_, the _Relationship_ and the current _AffiliationRole_ of the example of <<annex-d>>. Namespace declarations are omitted.
+
+[source,xml]
+----
+<personalProfile uid="https://nist.gov/directory/harold.booth">
+  <name uid="https://nist.gov/directory/harold.booth/name"/>
+  <personalInformation>
+    <pronouns>he/him</pronouns>
+    <spokenLanguages>
+      <language>en</language>
+    </spokenLanguages>
+    <location>
+      <timeZone>America/New_York</timeZone>
+    </location>
+  </personalInformation>
+  <affiliations>
+    <affiliation uid="https://nist.gov/directory/harold.booth/affiliation/nist"/>
+  </affiliations>
+  <relationships>
+    <relationship uid="https://nist.gov/directory/harold.booth/relationship/jane-doe"/>
+  </relationships>
+</personalProfile>
+
+<relationship uid="https://nist.gov/directory/harold.booth/relationship/jane-doe">
+  <kind>colleague</kind>
+  <other uid="https://nist.gov/directory/jane.doe"/>
+</relationship>
+
+<affiliationRole uid="https://nist.gov/directory/harold.booth/affiliation/nist/stvm">
+  <title>Computer Scientist</title>
+  <organizations>
+    <organization uid="https://nist.gov/groups/stvm"/>
+  </organizations>
+  <validity>
+    <validFrom>2015-03-01</validFrom>
+  </validity>
+  <contacts>
+    <phoneNumber>
+      <country>US</country>
+      <number>tel:+1-301-555-0100</number>
+      <availability>
+        <availableDates>2026-12-07T09:00:00-05:00/2026-12-07T17:00:00-05:00</availableDates>
+        <recurrence>FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20271231T000000Z</recurrence>
+        <timeZone>America/New_York</timeZone>
+      </availability>
+    </phoneNumber>
+  </contacts>
+</affiliationRole>
+----

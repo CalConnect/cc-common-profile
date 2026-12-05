@@ -57,14 +57,18 @@ A _Website_ is a website of the subject.
 
 An _Availability_ is an _availability_ (<<term-availability>>): it states when the subject of a _Contact_ is available through the _Contact_. The office hours that a business card states are an _Availability_.
 
-`availableDates`:: The dates and times at which the subject is available, each a `DateTime`. The cardinality is `[1..*]`.
+`availableDates`:: The dates and times at which the subject is available. Each value is a `DateTime` that denotes a point in time or an interval of time. The cardinality is `[1..*]`. The order of the values is not significant.
 
-`availableExclusions`:: The dates and times within the `availableDates` at which the subject is not available, each a `DateTime`. The cardinality is `[0..*]`. A public holiday within a period of weekly office hours is an exclusion.
+`availableExclusions`:: The dates and times within the `availableDates` at which the subject is not available. Each value is a `DateTime` that denotes a point in time or an interval of time. The cardinality is `[0..*]`. A public holiday within a period of weekly office hours is an exclusion.
+
+`timeZone`:: The time zone within which the values of `availableDates` and `availableExclusions` are understood, as an `IanaTimeZoneName` (<<data-types>>). The cardinality is `[0..1]`. Where the `timeZone` is absent, each value carries its own UTC offset, as specified in <<ISO8601-1>>.
+
+`recurrence`:: The _recurrence rule_ (<<term-recurrence-rule>>) that generates the recurrences of each value of `availableDates` and of `availableExclusions`, as a `RecurrenceRule` (<<data-types>>). The cardinality is `[0..1]`. Where the `recurrence` is absent, the values stand once each.
+
+An _Availability_ whose `availableDates` holds one interval from nine o'clock to seventeen o'clock, whose `recurrence` is the rule that repeats it on every weekday, and whose `availableExclusions` holds the public holidays of the period states the office hours of an office that is open on weekdays except on public holidays.
 
 An _Availability_ is carried by a _Contact_, and not by the _AffiliationRole_ (<<affiliation>>) alone, because the availability of a person depends on the means of contact: the hours at which a person takes telephone calls are not the hours at which the person answers email.
 
 The `Contact` class has the following attribute:
 
-`availability`:: The _Availability_ of the subject through the _Contact_. The cardinality is `[0..*]`.
-
-NOTE: The representation of recurring periods of availability, such as the office hours of every weekday, and of the time zone within which an availability holds is the subject of the document of the series on availability. This document specifies the _Availability_ class as the model carries it.
+`availability`:: The _Availability_ of the subject through the _Contact_. The cardinality is `[0..*]`. Where several _Availability_ are carried, the subject is available at the union of the dates and times that they state.

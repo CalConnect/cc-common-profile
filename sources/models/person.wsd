@@ -4,6 +4,9 @@
 
 class Person {
   +uid: Uid
+  +keywords: InternationalizedString[0..*]
+  +notes: InternationalizedString[0..*]
+  +publicKeys: PublicKey[0..*]
 }
 
 class Contact {
@@ -11,7 +14,12 @@ class Contact {
 
 class Affiliation {
   +uid: Uid
+  +kind: AffiliationKind
   +description: InternationalizedString
+}
+
+class Relationship {
+  +uid: Uid
 }
 
 class Qualification {
@@ -20,6 +28,7 @@ class Qualification {
 }
 
 class Publication {
+  +item: Uid
 }
 
 class PersonalInformation {
@@ -31,6 +40,7 @@ class PersonalInformation {
 
 Person "1" *-- "0..*" Contact : contacts >
 Person "1" *-- "0..*" Affiliation : affiliations >
+Person "1" *-- "0..*" Relationship : relationships >
 Person "1" *-- "0..*" Qualification : qualifications >
 Person "1" *-- "0..*" Publication : publications >
 Person "1" *-- "0..1" PersonalInformation

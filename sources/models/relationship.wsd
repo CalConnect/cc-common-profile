@@ -1,0 +1,25 @@
+@startuml
+
+!include style.uml.inc
+
+class Relationship {
+  +uid: Uid
+  +kind: RelationshipType
+  +other: Uid
+  +description: InternationalizedString
+}
+
+class Person {
+  +uid: Uid
+}
+
+class Validity {
+  +validFrom: DateTime
+  +validTo: DateTime
+}
+
+Person "1" *-- "0..*" Relationship : relationships >
+Relationship "1" *-- "0..1" Validity
+Relationship ..> Person : other >
+
+@enduml

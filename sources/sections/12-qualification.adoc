@@ -1,14 +1,14 @@
 [[qualification]]
-== Qualification
+== Qualification and education
 
 === General
 
-.Qualification
+.Qualification and education
 image::qualification.png[]
 
-The _Qualification_ represents a _qualification_ (<<term-qualification>>): an award that an _organization_ (<<term-organization>>) grants to a person upon evidence that the person satisfies the requirements of a _qualification scheme_ (<<term-qualification-scheme>>). The classes of this clause are carried by the _Person_ (<<profile>>) so that a _profile_ (<<term-profile>>) is able to state the qualifications of a person and the scheme under which each of them was granted.
+The _Qualification_ represents a _qualification_ (<<term-qualification>>): an award that an _organization_ (<<term-organization>>) grants to a person upon evidence that the person satisfies the requirements of a _qualification scheme_ (<<term-qualification-scheme>>). The classes of this clause are carried by the _Person_ (<<profile>>) so that a _profile_ (<<term-profile>>) is able to state the qualifications of a person, the scheme under which each of them was granted, the _evidence_ (<<term-evidence>>) that supports it and the _verification_ (<<term-verification>>) that a party has made of it.
 
-This clause specifies the classes as the _Common Profile_ carries them. The requirements of a _QualificationScheme_, the _ComplianceSpecification_ instances that evidence them and the verification of a _Qualification_ against its scheme are specified in the document of the series on qualification and education.
+Education is represented in two parts. A period of study is an _Affiliation_ (<<affiliation>>) of the kind `education`, whose _AffiliationRole_ carries the program attended. A degree, a diploma or a certificate that an educational organization grants at the end of a period of study is a _Qualification_ whose `awardingOrganizations` is that organization.
 
 === Qualification
 
@@ -18,9 +18,19 @@ The _Qualification_ class has the following attributes:
 
 `name`:: The name of the qualification, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[1]`.
 
+`description`:: A description of the qualification, as an _InternationalizedString_. The cardinality is `[0..1]`.
+
+`fieldOfStudy`:: The field of study of the qualification, as an _InternationalizedString_, where the qualification is granted on the completion of a course of study. The cardinality is `[0..1]`.
+
+`awardedOn`:: The date on which the qualification was granted, as a `DateTime`. The cardinality is `[0..1]`.
+
 `awardingOrganizations`:: The _Organization_ (<<organization>>) that granted the qualification. The cardinality is `[1..*]`.
 
-`schemes`:: The _QualificationScheme_ under which the qualification was granted. The cardinality is `[1..*]`.
+`schemes`:: The _QualificationScheme_ under which the qualification was granted. The cardinality is `[1..*]`. A qualification that is granted by an organization without a published scheme is recorded under a _QualificationScheme_ that the organization maintains for it, and whose `requirements` is empty.
+
+`evidence`:: The _Evidence_ that supports the qualification. The cardinality is `[0..*]`.
+
+`verification`:: The _Verification_ of the qualification. The cardinality is `[0..1]`.
 
 === QualificationScheme
 
@@ -36,13 +46,25 @@ The _QualificationScheme_ class has the following attributes:
 
 `logos`:: The logos of the scheme, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`.
 
+`owner`:: The _Organization_ that maintains the scheme. The cardinality is `[1]`.
+
 `requirements`:: The _QualificationRequirement_ of the scheme. The cardinality is `[0..*]`.
 
-`complianceSpecifications`:: The _ComplianceSpecification_ of the scheme. The cardinality is `[0..*]`.
+`complianceSpecifications`:: The _ComplianceSpecification_ of the scheme. The cardinality is `[0..*]`. Every _ComplianceSpecification_ that a _QualificationRequirement_ of the scheme names in its `satisfiedBy` is a value of this attribute.
 
 === QualificationRequirement
 
-A _QualificationRequirement_ is a requirement that shall be met for a _Qualification_ to be granted under a _QualificationScheme_. The _QualificationRequirement_ is an embedded object of the _QualificationScheme_. This document gives it no attribute; its specification is the subject of the document of the series on qualification and education.
+A _QualificationRequirement_ is a requirement that shall be met for a _Qualification_ to be granted under a _QualificationScheme_. The _QualificationRequirement_ is an embedded object of the _QualificationScheme_.
+
+The _QualificationRequirement_ class has the following attributes:
+
+`identifier`:: The identifier of the requirement within the scheme, as a `String`. The cardinality is `[1]`. The identifier is unique among the requirements of one scheme.
+
+`description`:: The requirement, as an _InternationalizedString_. The cardinality is `[1]`.
+
+`optional`:: Whether the requirement needs to be met by every candidate, as a `Boolean`. The cardinality is `[0..1]`. The default is `false`, which states that the requirement is mandatory.
+
+`satisfiedBy`:: The _ComplianceSpecification_ instances, any one of which evidences that the requirement is met. The cardinality is `[0..*]`.
 
 === ComplianceSpecification
 
@@ -55,3 +77,56 @@ The _ComplianceSpecification_ class has the following attributes:
 `name`:: The name of the compliance specification, as an _InternationalizedString_. The cardinality is `[1]`.
 
 `description`:: A description of the compliance specification, as an _InternationalizedString_. The cardinality is `[0..1]`.
+
+`type`:: The kind of evidence that the specification calls for, as a _ComplianceSpecificationType_. The cardinality is `[0..1]`. The values of _ComplianceSpecificationType_ are `examination`, `assessment`, `training`, `experience`, `credential` and `other`.
+
+`specifiedBy`:: The document that specifies the compliance specification, as a `Uri`. The cardinality is `[0..1]`.
+
+=== Evidence
+
+An _Evidence_ is an _evidence_ (<<term-evidence>>): a document or a resource that supports a statement made in a _profile_. The _Evidence_ is an embedded object of the _Qualification_ that it supports.
+
+The _Evidence_ class has the following attributes:
+
+`uri`:: The `Uri` at which the evidence is available. The cardinality is `[0..1]`.
+
+`mediaType`:: The media type of the evidence, as specified in <<RFC6838>>. The cardinality is `[0..1]`.
+
+`description`:: A description of the evidence, as an _InternationalizedString_. The cardinality is `[1]`.
+
+`issuedBy`:: The _Organization_ that issued the evidence. The cardinality is `[0..1]`.
+
+`issuedOn`:: The date on which the evidence was issued, as a `DateTime`. The cardinality is `[0..1]`.
+
+`validity`:: The _Validity_ (<<data-types>>) of the evidence, which states the period during which the evidence holds. The cardinality is `[0..1]`.
+
+=== Verification
+
+A _Verification_ is a _verification_ (<<term-verification>>): the determination, by a party other than the subject of the _profile_, that a statement made in the profile holds. The _Verification_ is an embedded object of the _Qualification_ that it verifies.
+
+The _Verification_ class has the following attributes:
+
+`status`:: The status of the verification, as a _VerificationStatus_. The cardinality is `[1]`. The values of _VerificationStatus_ are given in <<table-verification-status>>.
+
+`verifiedBy`:: The party that made the verification, as a _Person_ (<<profile>>) or as an _Organization_ (<<organization>>). The cardinality is `[0..1]`. The attribute is absent where the `status` is `self-declared`.
+
+`verifiedOn`:: The date on which the verification was made, as a `DateTime`. The cardinality is `[0..1]`.
+
+`method`:: The method by which the verification was made, as a `String`. The cardinality is `[0..1]`.
+
+`validity`:: The _Validity_ of the verification, which states the period during which the verification holds. The cardinality is `[0..1]`.
+
+[[table-verification-status]]
+.Values of the _VerificationStatus_ enumeration
+[cols="34%,66%",options="header"]
+|===
+| Value | Meaning
+
+| `self-declared` | The subject of the _profile_ states the qualification, and no other party has verified it.
+| `asserted-by-issuer` | The organization that granted the qualification states that it granted it, and the directory has recorded that statement.
+| `verified-by-issuer` | The organization that granted the qualification has been asked, and has confirmed, that it granted the qualification to the subject.
+| `verified-by-scheme-owner` | The organization that maintains the _QualificationScheme_ has confirmed that the qualification was granted under its scheme.
+| `revoked` | The organization that granted the qualification has withdrawn it.
+|===
+
+A _Qualification_ whose `verification` is absent is a qualification as its subject states it. A consumer that relies on a qualification reads the `verification` before it relies on the qualification, and a _Qualification_ whose `status` is `revoked` is not relied on.

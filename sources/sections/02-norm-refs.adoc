@@ -25,6 +25,10 @@ The following documents are referred to in the text in such a way that some or a
 
 * [[[RFC3966,IETF RFC 3966]]], _The tel URI for Telephone Numbers_
 
+* [[[RFC5870,IETF RFC 5870]]], _A Uniform Resource Identifier for Geographic Locations ('geo' URI)_
+
+* [[[RFC5545,IETF RFC 5545]]], _Internet Calendaring and Scheduling Core Object Specification (iCalendar)_
+
 * [[[RFC8259,IETF RFC 8259]]], _The JavaScript Object Notation (JSON) Data Interchange Format_
 
 * [[[JSON-LD11,W3C JSON-LD 1.1]]], _JSON-LD 1.1: A JSON-based Serialization for Linked Data_

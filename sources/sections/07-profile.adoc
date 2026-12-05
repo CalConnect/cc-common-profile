@@ -6,7 +6,7 @@
 .The personal profile
 image::person.png[]
 
-A _personal profile_ (<<term-personal-profile>>) is represented by the _Person_ class. The _Person_ is the subject of the profile. It carries the _personal information_ (<<term-personal-information>>) of the person, the means of contacting the person, the _affiliations_ (<<term-affiliation>>) of the person and, through them, the _organizations_ (<<term-organization>>) with which the person is affiliated, and the _qualifications_ (<<term-qualification>>) and the _publications_ (<<term-publication>>) of the person.
+A _personal profile_ (<<term-personal-profile>>) is represented by the _Person_ class. The _Person_ is the subject of the profile. It carries the _personal information_ (<<term-personal-information>>) of the person, the means of contacting the person, the _affiliations_ (<<term-affiliation>>) of the person and, through them, the _organizations_ (<<term-organization>>) with which the person is affiliated, the _relationships_ (<<term-relationship>>) of the person to other persons, and the _qualifications_ (<<term-qualification>>) and the _publications_ (<<term-publication>>) of the person.
 
 === Person
 
@@ -20,9 +20,17 @@ The _Person_ class has the following attributes:
 
 `affiliations`:: The _Affiliation_ (<<affiliation>>) of the person, one for each association of the person with organizations. The cardinality is `[0..*]`. The order of the values is not significant.
 
+`relationships`:: The _Relationship_ (<<relationships>>) of the person to other persons. The cardinality is `[0..*]`. The order of the values is not significant.
+
 `qualifications`:: The _Qualification_ (<<qualification>>) that has been granted to the person. The cardinality is `[0..*]`. The order of the values is not significant.
 
 `publications`:: The _Publication_ (<<publication>>) of which the person is a contributor. The cardinality is `[0..*]`. The order of the values is not significant.
+
+`keywords`:: The keywords that categorize the person, each an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is not significant.
+
+`notes`:: The notes on the person, each an _InternationalizedString_. The cardinality is `[0..*]`. The order of the values is the order in which the notes are to be read.
+
+`publicKeys`:: The public keys of the person, each a _PublicKey_ (<<data-types>>). The cardinality is `[0..*]`.
 
 === The resource and the person
 

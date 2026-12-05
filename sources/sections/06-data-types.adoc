@@ -12,7 +12,7 @@ The following basic data types are used in the definition of the model of this d
 
 `Boolean`:: A truth value, which is `true` or `false`.
 
-`DateTime`:: A point in time, represented as specified in <<ISO8601-1>> and, where a component of a date is unspecified, as specified in <<ISO8601-2>> (<<modelling>>).
+`DateTime`:: A point in time or an interval of time, represented as specified in <<ISO8601-1>> and, where a component of a date is unspecified, as specified in <<ISO8601-2>> (<<modelling>>).
 
 `Uri`:: A Uniform Resource Identifier, as specified in <<RFC3986>>.
 
@@ -30,7 +30,13 @@ The following basic data types are used in the definition of the model of this d
 
 `TelephoneUri`:: A `tel` URI, as specified in <<RFC3966>>.
 
+`GeoUri`:: A `geo` URI, as specified in <<RFC5870>>.
+
 `DigitalAddress`:: An address that conforms to an address profile, represented as specified in <<ISO19160-6>>.
+
+`IanaTimeZoneName`:: A time zone name from the IANA Time Zone Database footnote:[The IANA Time Zone Database is published at https://www.iana.org/time-zones.], such as `Europe/Zurich`.
+
+`RecurrenceRule`:: A recurrence rule, written as the value of the `RRULE` property specified in <<RFC5545>>.
 
 === Image
 
@@ -39,6 +45,30 @@ An _Image_ is an image resource that is referred to by a URI.
 `uri`:: The `Uri` of the image. The cardinality is `[1]`.
 
 `mediaType`:: The media type of the image, as specified in <<RFC6838>>. The cardinality is `[0..1]`.
+
+=== GeographicLocation
+
+A _GeographicLocation_ states a place by its geographic position and its time zone. An _Organization_ identifies a place by its address (<<contact>>) and may state a _GeographicLocation_ in addition.
+
+`geo`:: The geographic position of the place, as a `GeoUri`. The cardinality is `[0..1]`.
+
+`timeZone`:: The time zone of the place, as an `IanaTimeZoneName`. The cardinality is `[0..1]`.
+
+At least one of `geo` and `timeZone` is given.
+
+=== PublicKey
+
+A _PublicKey_ is a cryptographic public key that the subject publishes, so that a party is able to encrypt a message to the subject or to verify a message of the subject.
+
+`uri`:: The `Uri` at which the key is published. The cardinality is `[0..1]`.
+
+`mediaType`:: The media type of the key, as specified in <<RFC6838>>. The cardinality is `[0..1]`.
+
+`data`:: The key itself, encoded in the form that the `mediaType` names. The cardinality is `[0..1]`.
+
+`kind`:: The use for which the key is published, as a `String`, such as `encryption` or `signature`. The cardinality is `[0..1]`.
+
+At least one of `uri` and `data` is given. A private key is never carried by a _profile_ (<<term-profile>>).
 
 === Gender
 
@@ -90,10 +120,8 @@ A _MemorableDate_ is a _memorable date_ (<<term-memorable-date>>).
 
 === QuestionAndAnswer
 
-A _QuestionAndAnswer_ is a question together with the answer that is given to it.
+A _QuestionAndAnswer_ is a question together with the answer that is given to it. The _PersonalInformation_ (<<personal-information>>) uses it to carry a _personal interest_ (<<term-personal-interest>>) of a person.
 
 `question`:: The question, as a `String`. The cardinality is `[1]`.
 
 `answer`:: The answer, as a `String`. The cardinality is `[1]`.
-
-The data type carries information that is exchanged in the form of a question and its answer. No class of this document carries a _QuestionAndAnswer_; its use in the model is the subject of further study.

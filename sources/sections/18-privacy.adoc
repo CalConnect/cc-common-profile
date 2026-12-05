@@ -1,0 +1,34 @@
+[[privacy]]
+== Privacy and security considerations
+
+=== Personal data
+
+A _profile_ (<<term-profile>>) holds personal data: the _personal information_ (<<term-personal-information>>), the means of contact, the _affiliations_ (<<term-affiliation>>) and the _relationships_ (<<term-relationship>>) of a person identify the person and describe the life of the person. The lawful basis on which a directory processes personal data, and the rights of the person over the data, are fixed by the law that applies to the directory and are outside the scope of this document. The model supports the directory in limiting what it discloses in the following ways.
+
+The _personal information_ that is most sensitive, which comprises the `gender`, the `pronouns`, the `memorableDates`, the `photos`, the `biography` and the `interests`, is held apart from the means of contact (<<personal-information>>). A directory is thereby able to serve the means by which a person can be reached without serving the _personal information_ of the person.
+
+Each _Affiliation_, each _AffiliationRole_, each _Organization_, each _Relationship_ and each _Qualification_ is a resource with its own identifier (<<identifiers>>). A directory is able to grant access to each of them separately, and a consumer that holds the identifier of a _Person_ holds the identifiers of the other resources of the _profile_ only if the document of the _Person_ names them and the directory serves the document.
+
+The _AffiliationDisplay_ (<<display>>) limits the _organizations_ (<<term-organization>>) that a rendering of an _affiliation_ (<<term-affiliation>>) names. A directory is able to serve to a consumer a display that names the organization in its most general form and to withhold the organizational units in which the person works.
+
+An _AffiliationRole_ whose _Validity_ has ended states a former position of the person. A directory is able to withhold the former roles of a person from a consumer that needs the current roles only, and to serve them to a consumer that states the organization in which a publication was written or a decision was taken.
+
+=== Relationships
+
+A _Relationship_ (<<relationships>>) states a relation between two persons and is personal data of both of them. The other person is referred to by the `uid` of the _Person_ that represents that person, which allows a consumer that holds one _Relationship_ to request the _profile_ of the other person. A directory serves a _Relationship_ only where the subject of the _profile_ has consented to disclose the relation, and it does not serve the _profile_ of the other person to a consumer that holds nothing but the `uid` of that person (<<interchange>>).
+
+=== Evidence and verification
+
+An _Evidence_ (<<qualification>>) is a document that supports a _Qualification_ and is able to carry personal data beyond the qualification itself, as a transcript of results carries the results of every examination that a person took. A directory serves an _Evidence_ to the same consumers as the _Qualification_ that it supports and to no others. A _Verification_ (<<qualification>>) names the party that made the verification, and the directory does not record a verification that states a status other than `self-declared` without that party's statement (<<interchange>>).
+
+=== Public keys
+
+A _PublicKey_ (<<data-types>>) is published by the person whom it serves and is not personal data whose disclosure needs a consent. A _PublicKey_ carries the `kind` of use for which it is published, and a consumer that holds a _PublicKey_ whose `kind` is `signature` does not use it to encrypt (<<data-types>>). A private key is never carried by a _profile_.
+
+=== Stability of identifiers
+
+The `uid` of a resource is stable for the lifetime of the resource (<<identifiers>>). The stability that allows the resources of a _profile_ to be linked allows a party that receives the identifier of a resource to request the resource again, and to link the requests that it makes for the resources of one _profile_. A directory that serves a _profile_ to a consumer without the person consenting to the linking of the requests serves identifiers that carry no information about the person, such as a path segment without meaning.
+
+=== Integrity and authenticity
+
+This document specifies no means of signing a document and no means by which a consumer establishes that a _profile_ speaks for the person whom it represents. The integrity and the authenticity of a document in interchange, and the authentication of the person, are concerns of the profile interchange service (<<interchange>>), whose requirements this document limits to what the model needs in order to be served without loss. A _PublicKey_ of the person allows a consumer to verify a message that the person has signed, where the profile interchange service carries such a message.

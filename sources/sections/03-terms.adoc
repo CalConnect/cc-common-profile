@@ -112,6 +112,31 @@ specification whose satisfaction by a _person_ (<<term-person>>) evidences that 
 
 bibliographic item of which a _person_ (<<term-person>>) is an author, an editor or another contributor
 
+[[term-personal-interest]]
+=== personal interest
+
+activity, subject or pursuit that a _person_ (<<term-person>>) follows by choice and outside of any _affiliation_ (<<term-affiliation>>)
+
+[[term-relationship]]
+=== relationship
+
+relation between the subject of a _personal profile_ (<<term-personal-profile>>) and another _person_ (<<term-person>>), such as a family relation, a friendship or a relation between colleagues
+
+[[term-evidence]]
+=== evidence
+
+document or resource that supports a statement made in a _profile_ (<<term-profile>>)
+
+[[term-verification]]
+=== verification
+
+determination, by a party other than the subject of a _profile_ (<<term-profile>>), that a statement made in the profile holds
+
+[[term-recurrence-rule]]
+=== recurrence rule
+
+rule that generates the recurrences of a date and time from an initial date and time, as specified in <<RFC5545>>
+
 [[term-localized-string]]
 === localized string
 
