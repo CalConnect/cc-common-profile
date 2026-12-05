@@ -1,0 +1,57 @@
+[[qualification]]
+== Qualification
+
+=== General
+
+.Qualification
+image::qualification.png[]
+
+The _Qualification_ represents a _qualification_ (<<term-qualification>>): an award that an _organization_ (<<term-organization>>) grants to a person upon evidence that the person satisfies the requirements of a _qualification scheme_ (<<term-qualification-scheme>>). The classes of this clause are carried by the _Person_ (<<profile>>) so that a _profile_ (<<term-profile>>) is able to state the qualifications of a person and the scheme under which each of them was granted.
+
+This clause specifies the classes as the _Common Profile_ carries them. The requirements of a _QualificationScheme_, the _ComplianceSpecification_ instances that evidence them and the verification of a _Qualification_ against its scheme are specified in the document of the series on qualification and education.
+
+=== Qualification
+
+The _Qualification_ class has the following attributes:
+
+`uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the qualification within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`name`:: The name of the qualification, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[1]`.
+
+`awardingOrganizations`:: The _Organization_ (<<organization>>) that granted the qualification. The cardinality is `[1..*]`.
+
+`schemes`:: The _QualificationScheme_ under which the qualification was granted. The cardinality is `[1..*]`.
+
+=== QualificationScheme
+
+The _QualificationScheme_ represents a _qualification scheme_ (<<term-qualification-scheme>>). It states the requirements that shall be met for a _Qualification_ to be granted under it and the _ComplianceSpecification_ instances whose satisfaction evidences that a requirement is met. The scheme thereby allows a consumer to verify a _Qualification_ against the scheme and not only against the claim of the _profile_.
+
+The _QualificationScheme_ class has the following attributes:
+
+`uid`:: The _unique identifier_ of the scheme within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`name`:: The name of the scheme, as an _InternationalizedString_. The cardinality is `[1]`.
+
+`description`:: A description of the scheme, as an _InternationalizedString_. The cardinality is `[0..1]`.
+
+`logos`:: The logos of the scheme, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`.
+
+`requirements`:: The _QualificationRequirement_ of the scheme. The cardinality is `[0..*]`.
+
+`complianceSpecifications`:: The _ComplianceSpecification_ of the scheme. The cardinality is `[0..*]`.
+
+=== QualificationRequirement
+
+A _QualificationRequirement_ is a requirement that shall be met for a _Qualification_ to be granted under a _QualificationScheme_. The _QualificationRequirement_ is an embedded object of the _QualificationScheme_. This document gives it no attribute; its specification is the subject of the document of the series on qualification and education.
+
+=== ComplianceSpecification
+
+A _ComplianceSpecification_ represents a _compliance specification_ (<<term-compliance-specification>>): a specification whose satisfaction by a person evidences that the person meets a requirement of a _QualificationScheme_. The _ComplianceSpecification_ is a resource, which allows the same specification to serve several schemes.
+
+The _ComplianceSpecification_ class has the following attributes:
+
+`uid`:: The _unique identifier_ of the compliance specification within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`name`:: The name of the compliance specification, as an _InternationalizedString_. The cardinality is `[1]`.
+
+`description`:: A description of the compliance specification, as an _InternationalizedString_. The cardinality is `[0..1]`.

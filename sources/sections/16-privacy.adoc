@@ -1,0 +1,22 @@
+[[privacy]]
+== Privacy and security considerations
+
+=== Personal data
+
+A _profile_ (<<term-profile>>) holds personal data: the _personal information_ (<<term-personal-information>>), the means of contact and the _affiliations_ (<<term-affiliation>>) of a person identify the person and describe the life of the person. The lawful basis on which a directory processes personal data, and the rights of the person over the data, are fixed by the law that applies to the directory and are outside the scope of this document. The model supports the directory in limiting what it discloses in the following ways.
+
+The _personal information_ that is most sensitive, which comprises the `gender`, the `memorableDates`, the `photos` and the `biography`, is held apart from the means of contact (<<personal-information>>). A directory is thereby able to serve the means by which a person can be reached without serving the _personal information_ of the person.
+
+Each _Affiliation_, each _AffiliationRole_ and each _Organization_ is a resource with its own identifier (<<identifiers>>). A directory is able to grant access to each of them separately, and a consumer that holds the identifier of a _Person_ holds the identifiers of the other resources of the _profile_ only if the document of the _Person_ names them and the directory serves the document.
+
+The _AffiliationDisplay_ (<<display>>) limits the _organizations_ (<<term-organization>>) that a rendering of an _affiliation_ (<<term-affiliation>>) names. A directory is able to serve to a consumer a display that names the organization in its most general form and to withhold the organizational units in which the person works.
+
+An _AffiliationRole_ whose _Validity_ has ended states a former position of the person. A directory is able to withhold the former roles of a person from a consumer that needs the current roles only, and to serve them to a consumer that states the organization in which a publication was written or a decision was taken.
+
+=== Stability of identifiers
+
+The `uid` of a resource is stable for the lifetime of the resource (<<identifiers>>). The stability that allows the resources of a _profile_ to be linked allows a party that receives the identifier of a resource to request the resource again, and to link the requests that it makes for the resources of one _profile_. A directory that serves a _profile_ to a consumer without the person consenting to the linking of the requests serves identifiers that carry no information about the person, such as a path segment without meaning.
+
+=== Integrity and authenticity
+
+This document specifies no means of signing a document and no means by which a consumer establishes that a _profile_ speaks for the person whom it represents. The integrity and the authenticity of a document in interchange, and the authentication of the person, are concerns of the profile interchange service, which is the subject of a further document of the series (<<introduction>>). The verification of a _Qualification_ (<<qualification>>) against its _QualificationScheme_ is specified in the document of the series on qualification and education.

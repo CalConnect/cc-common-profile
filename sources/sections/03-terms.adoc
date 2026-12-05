@@ -1,3 +1,133 @@
+[[terms]]
 == Terms and definitions
 
-TODO: Define terms.
+For the purposes of this document, the following terms and definitions apply.
+
+ISO and IEC maintain terminology databases for use in standardization at the following addresses:
+
+* ISO Online browsing platform: available at https://www.iso.org/obp
+* IEC Electropedia: available at https://www.electropedia.org/
+
+[[term-profile]]
+=== profile
+
+set of information that describes a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>) under one identifier, composed of resources that can be addressed separately from one another
+
+[[term-common-profile]]
+=== common profile
+
+_profile_ (<<term-profile>>) that represents a _person_ (<<term-person>>) together with the personal information of the person, the _affiliations_ (<<term-affiliation>>) of the person and the _organizations_ (<<term-organization>>) with which the person is affiliated
+
+[[term-personal-profile]]
+=== personal profile
+
+_profile_ (<<term-profile>>) the subject of which is a _person_ (<<term-person>>)
+
+[[term-organizational-profile]]
+=== organizational profile
+
+_profile_ (<<term-profile>>) the subject of which is an _organization_ (<<term-organization>>)
+
+[[term-person]]
+=== person
+
+human being
+
+[.source]
+<<ISO29003,clause 3.12>>
+
+[[term-organization]]
+=== organization
+
+person or group of people that has its own functions with responsibilities, authorities and relationships to achieve its objectives
+
+[.source]
+<<ISO9000,clause 3.5.1>>
+
+[[term-personal-information]]
+=== personal information
+
+information that pertains to a particular _person_ (<<term-person>>) and to no other person, such as the personal name, the _memorable dates_ (<<term-memorable-date>>), the gender, the languages spoken, the photographs and the biography of that person
+
+[[term-personal-name]]
+=== personal name
+
+name of a _person_ (<<term-person>>)
+
+[.source]
+<<structured-names>>
+
+[[term-memorable-date]]
+=== memorable date
+
+date and time that is noteworthy in relation to a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>), together with a description of what it commemorates
+
+[[term-affiliation]]
+=== affiliation
+
+association of a _person_ (<<term-person>>) with one or more _organizations_ (<<term-organization>>), comprising the _affiliation roles_ (<<term-affiliation-role>>) that the person holds in the association
+
+[[term-affiliation-role]]
+=== affiliation role
+
+position that a _person_ (<<term-person>>) holds within an _affiliation_ (<<term-affiliation>>), characterized by a title and, where applicable, by the _organizations_ (<<term-organization>>) in which the position is held and the organizational unit in which it is held
+
+[[term-validity]]
+=== validity
+
+period, bounded by the date and time from which it applies and by the date and time until which it applies, during which a piece of information applies
+
+[[term-availability]]
+=== availability
+
+periods of date and time at which a _person_ (<<term-person>>) is available through a _contact_ (<<term-contact>>) of an _affiliation role_ (<<term-affiliation-role>>), together with the periods that are excluded from them
+
+[[term-contact]]
+=== contact
+
+means by which a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>) can be reached, such as an email address, a telephone number, a presence messaging address, a locating address or a website
+
+[[term-locating-address]]
+=== locating address
+
+_contact_ (<<term-contact>>) that states where a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>) can be located, given as an address that conforms to an address profile
+
+[[term-qualification]]
+=== qualification
+
+award that an _organization_ (<<term-organization>>) grants to a _person_ (<<term-person>>) under a _qualification scheme_ (<<term-qualification-scheme>>) upon evidence that the person satisfies the requirements of the scheme
+
+[[term-qualification-scheme]]
+=== qualification scheme
+
+set of requirements, the satisfaction of which is evidenced by _compliance specifications_ (<<term-compliance-specification>>), under which _qualifications_ (<<term-qualification>>) of a named kind are granted
+
+[[term-compliance-specification]]
+=== compliance specification
+
+specification whose satisfaction by a _person_ (<<term-person>>) evidences that the person meets a requirement of a _qualification scheme_ (<<term-qualification-scheme>>)
+
+[[term-publication]]
+=== publication
+
+bibliographic item of which a _person_ (<<term-person>>) is an author, an editor or another contributor
+
+[[term-localized-string]]
+=== localized string
+
+character string together with the _locale information_ (<<term-locale-information>>) that qualifies it
+
+[[term-locale-information]]
+=== locale information
+
+language, and optionally the script and the written-language conversion system, that qualify a _localized string_ (<<term-localized-string>>)
+
+[[term-internationalized-string]]
+=== internationalized string
+
+text that is given as one or more _localized strings_ (<<term-localized-string>>), one for each locale in which the text is given
+
+[[term-unique-identifier]]
+=== unique identifier
+
+URI that identifies one resource of a _profile_ (<<term-profile>>) and no other

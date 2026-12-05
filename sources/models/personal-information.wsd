@@ -1,0 +1,25 @@
+@startuml
+
+!include style.uml.inc
+
+class PersonalInformation {
+  +gender: Gender
+  +biography: InternationalizedString
+  +spokenLanguages: LocaleInfo[0..*]
+  +photos: Image[0..*]
+}
+
+class PersonalName {
+  +uid: Uid
+  +components: NameComponent[1..*]
+}
+
+class MemorableDate {
+  +date: DateTime
+  +description: InternationalizedString
+}
+
+PersonalInformation "1" --> "1" PersonalName : name >
+PersonalInformation "1" *-- "0..*" MemorableDate
+
+@enduml

@@ -1,0 +1,44 @@
+[[annex-b]]
+[appendix,obligation=informative]
+== Correspondence with JSContact
+
+=== General
+
+This annex states the correspondence between the members of a JSContact card, as specified in <<RFC9553>>, and the elements of the _Common Profile_. JSContact is a data model and a JSON format for contact data that is designed to cover the same data as vCard. The _Common Profile_ differs from JSContact in two respects: the _Common Profile_ is a set of linked documents in which the affiliation, the role and the organization are resources of their own, where a JSContact card is one document; and the _Common Profile_ states the _validity_ (<<term-validity>>) of each _affiliation role_ (<<term-affiliation-role>>), which a JSContact card does not.
+
+<<table-jscontact>> gives the correspondence of each member of a JSContact card. A member of a JSContact card that the table does not list has no counterpart in the _Common Profile_.
+
+[[table-jscontact]]
+.Correspondence of the JSContact members
+[cols="28%,72%",options="header"]
+|===
+| JSContact member | Corresponding element of the _Common Profile_
+
+| `@type` | The context of the document (<<contexts>>).
+| `uid` | The `uid` of the _Person_ (<<profile>>).
+| `kind` | The class of the resource: `individual` corresponds to the _Person_ (<<profile>>), `org` corresponds to the _Organization_ (<<organization>>) and `group` corresponds to an _Organization_ whose members hold an _AffiliationRole_ (<<affiliation>>) in it.
+| `name` | The _PersonalName_ (<<personal-information>>), which <<structured-names>> specifies.
+| `nicknames` | The components of the _PersonalName_ of the kind that <<structured-names>> provides for an assumed name.
+| `organizations` | `AffiliationRole.organizations` (<<affiliation>>).
+| `titles` | `AffiliationRole.title` (<<affiliation>>).
+| `members` | An _AffiliationRole_ (<<affiliation>>) held in the _Organization_ (<<organization>>) by each _Person_ (<<profile>>) that is a member of the group.
+| `emails` | An `Email` (<<contact>>) for each value.
+| `phones` | A `PhoneNumber` (<<contact>>) for each value.
+| `onlineServices` | A `PresenceMessaging` (<<contact>>) for a messaging service and a `Website` (<<contact>>) for a profile on a social network or another website.
+| `preferredLanguages` | `PersonalInformation.spokenLanguages` (<<personal-information>>).
+| `addresses` | A `LocatingAddress` (<<contact>>) for each value, with its `DigitalAddress` of <<ISO19160-6>>.
+| `anniversaries` | A `PersonalInformation.memorableDates` element (<<personal-information>>) for each value.
+| `media` | `PersonalInformation.photos` (<<personal-information>>) for an image that depicts the person.
+| `links` | A `Website` (<<contact>>) for each value.
+| `localizations` | The _LocalizedString_ values of an _InternationalizedString_ (<<data-types>>) for each language other than the main language.
+| `personalInfo` | `PersonalInformation.biography` (<<personal-information>>), where the kind of the information is a biographical text.
+| `language` | The default locale of the directory, which a _LocalizedString_ without a `locale` takes (<<data-types>>).
+| `relatedTo` | The subject of the document of the series on relationships.
+| `speakToAs` | Not retained. The grammatical gender and the pronouns by which a person asks to be addressed have no counterpart in this document; the `gender` of the _PersonalInformation_ states the sex of the person and not the gender by which the person asks to be addressed.
+| `directories` | Not retained.
+| `calendars`, `schedulingAddresses` | Not retained. The two members serve scheduling and are not properties of a directory of profiles.
+| `cryptoKeys` | Not retained. The subject is treated under privacy and security considerations (<<privacy>>).
+| `keywords`, `notes` | Not retained.
+| `created`, `updated` | Not retained.
+| `version`, `prodId` | Not retained.
+|===

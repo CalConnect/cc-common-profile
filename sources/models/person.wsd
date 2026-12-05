@@ -1,0 +1,38 @@
+@startuml
+
+!include style.uml.inc
+
+class Person {
+  +uid: Uid
+}
+
+class Contact {
+}
+
+class Affiliation {
+  +uid: Uid
+  +description: InternationalizedString
+}
+
+class Qualification {
+  +uid: Uid
+  +name: InternationalizedString
+}
+
+class Publication {
+}
+
+class PersonalInformation {
+  +gender: Gender
+  +biography: InternationalizedString
+  +spokenLanguages: LocaleInfo[0..*]
+  +photos: Image[0..*]
+}
+
+Person "1" *-- "0..*" Contact : contacts >
+Person "1" *-- "0..*" Affiliation : affiliations >
+Person "1" *-- "0..*" Qualification : qualifications >
+Person "1" *-- "0..*" Publication : publications >
+Person "1" *-- "0..1" PersonalInformation
+
+@enduml

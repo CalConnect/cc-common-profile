@@ -1,0 +1,99 @@
+[[data-types]]
+== Basic data types
+
+=== General
+
+.Basic data types
+image::data-types.png[]
+
+The following basic data types are used in the definition of the model of this document.
+
+`String`:: A sequence of characters.
+
+`Boolean`:: A truth value, which is `true` or `false`.
+
+`DateTime`:: A point in time, represented as specified in <<ISO8601-1>> and, where a component of a date is unspecified, as specified in <<ISO8601-2>> (<<modelling>>).
+
+`Uri`:: A Uniform Resource Identifier, as specified in <<RFC3986>>.
+
+`Uid`:: A `Uri` that identifies one resource of a _profile_ (<<term-profile>>) and no other (<<identifiers>>).
+
+`Iso639Code`:: A code for the representation of the name of a language, as specified in <<ISO639>>.
+
+`Iso15924Code`:: A code for the representation of the name of a script, as specified in <<ISO15924>>.
+
+`Iso24229Code`:: A system code for a written-language conversion system, as specified in <<ISO24229>>.
+
+`Iso3166Code`:: A code for the representation of the name of a country or of a subdivision of a country, as specified in <<ISO3166>>.
+
+`EmailUri`:: A `mailto` URI, as specified in <<RFC6068>>.
+
+`TelephoneUri`:: A `tel` URI, as specified in <<RFC3966>>.
+
+`DigitalAddress`:: An address that conforms to an address profile, represented as specified in <<ISO19160-6>>.
+
+=== Image
+
+An _Image_ is an image resource that is referred to by a URI.
+
+`uri`:: The `Uri` of the image. The cardinality is `[1]`.
+
+`mediaType`:: The media type of the image, as specified in <<RFC6838>>. The cardinality is `[0..1]`.
+
+=== Gender
+
+A _Gender_ is an enumeration whose values are `male`, `female` and `other`.
+
+The values correspond to the codes for the representation of human sexes of <<ISO5218>> as follows: the value `male` corresponds to the code `1`, and the value `female` corresponds to the code `2`. A sex that is not known, which <<ISO5218>> represents by the code `0`, and a sex that is not applicable, which <<ISO5218>> represents by the code `9`, are represented by the absence of the attribute (<<personal-information>>).
+
+=== LocaleInfo
+
+A _LocaleInfo_ states the locale of a _LocalizedString_ (<<term-localized-string>>).
+
+`language`:: The language of the text, as an `Iso639Code`. The cardinality is `[1]`.
+
+`script`:: The script in which the text is written, as an `Iso15924Code`. The cardinality is `[0..1]`.
+
+`transliteration`:: The written-language conversion system by which the text was produced, as an `Iso24229Code`. The cardinality is `[0..1]`. The attribute is given where the text is a conversion of a text that was written in another script, as in the romanization of a name.
+
+The `language` and the `script` of a _LocaleInfo_ together identify the written form of a language in which the text is given. In a language tag, as specified in <<RFC5646>>, the same language and script are stated by the language subtag and the script subtag of the tag.
+
+=== LocalizedString
+
+A _LocalizedString_ is a character string together with its _LocaleInfo_.
+
+`value`:: The text, as a `String`. The cardinality is `[1]`.
+
+`locale`:: The _LocaleInfo_ of the text. The cardinality is `[0..1]`. Where the `locale` is absent, the locale of the text is the default locale of the directory that holds the profile, which the directory states.
+
+=== InternationalizedString
+
+An _InternationalizedString_ is a text that is given in one or more locales.
+
+`localizedStrings`:: The _LocalizedString_ of the text, one for each locale in which the text is given. The cardinality is `[1..*]`. The order of the values is significant (<<modelling>>).
+
+=== Validity
+
+A _Validity_ states the period during which the information that carries it applies.
+
+`validFrom`:: The date and time at which the information starts to apply, as a `DateTime`. The cardinality is `[1]`.
+
+`validTo`:: The date and time at which the information ceases to apply, as a `DateTime`. The cardinality is `[0..1]`. Where the `validTo` is absent, the information applies until the resource that carries it ceases to exist.
+
+=== MemorableDate
+
+A _MemorableDate_ is a _memorable date_ (<<term-memorable-date>>).
+
+`date`:: The date and time that is commemorated, as a `DateTime`. The cardinality is `[1]`.
+
+`description`:: A description of what the date commemorates, as an _InternationalizedString_. The cardinality is `[0..1]`.
+
+=== QuestionAndAnswer
+
+A _QuestionAndAnswer_ is a question together with the answer that is given to it.
+
+`question`:: The question, as a `String`. The cardinality is `[1]`.
+
+`answer`:: The answer, as a `String`. The cardinality is `[1]`.
+
+The data type carries information that is exchanged in the form of a question and its answer. No class of this document carries a _QuestionAndAnswer_; its use in the model is the subject of further study.

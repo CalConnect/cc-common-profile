@@ -1,0 +1,45 @@
+@startuml
+
+!include style.uml.inc
+
+class Contact {
+}
+
+class Email {
+  +email: EmailUri
+}
+
+class PhoneNumber {
+  +country: Iso3166Code
+  +number: TelephoneUri
+}
+
+class PresenceMessaging {
+  +uri: Uri
+  +type: String
+}
+
+class LocatingAddress {
+  +profileId: Uri
+  +address: DigitalAddress
+}
+
+class Website {
+  +uri: Uri
+  +description: InternationalizedString
+}
+
+class Availability {
+  +availableDates: DateTime[1..*]
+  +availableExclusions: DateTime[0..*]
+}
+
+Contact <|-- Email
+Contact <|-- PhoneNumber
+Contact <|-- PresenceMessaging
+Contact <|-- LocatingAddress
+Contact <|-- Website
+
+Contact "1" *-- "0..*" Availability
+
+@enduml

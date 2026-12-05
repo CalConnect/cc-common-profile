@@ -1,4 +1,28 @@
 [bibliography]
 == Bibliography
 
-TODO: Add informative references.
+* [[[ISO19115-1,ISO 19115-1:2014]]], _Geographic information -- Metadata -- Part 1: Fundamentals_
+
+* [[[ISO5218,ISO/IEC 5218:2004]]], _Information technology -- Codes for the representation of human sexes_
+
+* [[[ISO9000,ISO 9000:2015]]], _Quality management systems -- Fundamentals and vocabulary_
+
+* [[[ISO29003,ISO/TS 29003:2012]]], _Information technology -- Security techniques -- Identity proofing_
+
+* [[[RFC6350,IETF RFC 6350]]], _vCard Format Specification 4.0_
+
+* [[[RFC6351,IETF RFC 6351]]], _xCard: vCard XML Representation_
+
+* [[[RFC6352,IETF RFC 6352]]], _CardDAV: A vCard Extension to Web Distributed Authoring and Versioning (WebDAV) Protocol_
+
+* [[[RFC7095,IETF RFC 7095]]], _jCard: The JSON Format for vCard_
+
+* [[[RFC9553,IETF RFC 9553]]], _JSContact: A JSON Representation of Contact Data_
+
+* [[[RFC9554,IETF RFC 9554]]], _vCard Format Extensions for JSContact_
+
+* [[[RFC6838,IETF RFC 6838]]], _Media Type Specifications and Registration Procedures_
+
+* [[[ORG,W3C Organization Ontology]]], _The Organization Ontology_, W3C Recommendation, 16 January 2014
+
+* [[[SCHEMAORG,schema.org]]], _Schema.org_, https://schema.org/

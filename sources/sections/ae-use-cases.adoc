@@ -1,0 +1,31 @@
+[[annex-e]]
+[appendix,obligation=informative]
+== Use cases of directories of profiles
+
+=== General
+
+This annex describes the uses to which a directory of _profiles_ (<<term-profile>>) is put. Each use relies on a part of the _Common Profile_ that a directory of contact cards is unable to serve, and each is stated in terms of the elements of the model. The uses are informative.
+
+=== Staff directory of an organization
+
+A university, a government agency or an institute publishes the directory of its staff. The _AffiliationRole_ (<<affiliation>>) of each member of the staff names the organizational units in which the position is held, in their order, and the _Organization_ (<<organization>>) resources state the hierarchy of the units once. A reader who searches the directory for the members of a group obtains the _Person_ (<<profile>>) instances that hold a role whose `organizations` names the group. A reader who searches for the members of a division obtains also the members of its groups, because the chain of `parent` values of each group reaches the division. The former positions of a member are retained with their _Validity_ (<<data-types>>), which allows a reader to state the position that the member held when a document was signed or a decision was taken.
+
+=== Directory of practitioners with office hours
+
+A directory of medical practitioners states the hours during which each practitioner receives patients. The hours are an _Availability_ (<<availability>>) of the _PhoneNumber_ or of the _LocatingAddress_ (<<contact>>) through which the practitioner receives patients. A reader who searches for the nearest practitioner whose office is open at the time of the search obtains the practitioners whose `availableDates` include the time of the search and whose `availableExclusions` do not.
+
+=== Customer relationship management
+
+A customer relationship management system records the customers of an organization as _Person_ instances and the organizations that the customers belong to as _Organization_ instances. The _AffiliationRole_ of a customer states the position through which the customer is the contact of the organization for a purpose, and the `contacts` of the role carry the means of contact that serve that purpose. When the customer changes position, the former role ends with a `validTo` and the new role begins, and the record of the customer keeps both.
+
+=== Curriculum vitae in a structured file
+
+A curriculum vitae records the education and the positions of a person. The positions are the _AffiliationRole_ instances of the person with their _Validity_, the education is a _Qualification_ (<<qualification>>) with the _Organization_ that granted it and the _QualificationScheme_ under which it was granted, and the publications of the person are _Publication_ instances (<<publication>>) that refer to _BibliographicItem_ instances of <<CC6900>>. A recipient that holds the file is able to verify a qualification against its scheme and to check a publication against its bibliographic record.
+
+=== Social network profile
+
+A person maintains a _profile_ in a directory and lets a social network render it. The social network requests the _AffiliationDisplay_ (<<display>>) that the person has prepared for it, which names the organizations that the person chooses to show. When the person changes position, the person updates the _profile_ in one place and every service that renders the _profile_ shows the change.
+
+=== Check-in of a traveller
+
+An airline asks a traveller for the details that check-in requires. The traveller supplies the identifier of the _profile_ and authorizes the airline to read the _PersonalName_ (<<personal-information>>), the _PersonalInformation_ and the means of contact that check-in requires. The airline reads the documents and does not transcribe them from a form, and the documents that the airline does not need, which include the _Affiliation_ resources of the traveller, are not served to it (<<privacy>>).

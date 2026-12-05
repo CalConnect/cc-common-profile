@@ -1,0 +1,35 @@
+[[personal-information]]
+== Personal information
+
+=== General
+
+.Personal information
+image::personal-information.png[]
+
+The _PersonalInformation_ is the container for the _personal information_ (<<term-personal-information>>) of a person: the information that pertains to that person and to no other. The _PersonalInformation_ is an embedded object of the _Person_ (<<profile>>).
+
+The _PersonalInformation_ class has the following attributes:
+
+`name`:: The _personal name_ (<<term-personal-name>>) of the person, as a _PersonalName_ of the structured name model of <<structured-names>>. The cardinality is `[1]`.
+
+`gender`:: The gender of the person, as a _Gender_ (<<data-types>>). The cardinality is `[0..1]`.
+
+`biography`:: A biography of the person, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
+
+`spokenLanguages`:: The languages spoken by the person, each stated as a _LocaleInfo_ (<<data-types>>) whose `language` is the language spoken. The cardinality is `[0..*]`. The order of the values is the order of proficiency of the person, the most proficient language first.
+
+`photos`:: Photographs of the person, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is the order of preference of the person, and the first value is the preferred photograph.
+
+`memorableDates`:: The _MemorableDate_ (<<data-types>>) of the person. The cardinality is `[0..*]`.
+
+=== Personal name
+
+The _PersonalName_ is a resource in its own right. The structured name model of <<structured-names>> specifies the components of which a personal name consists, the cultural name profiles that govern the rendering of a name, and the display preferences of the person whose name it is. The _PersonalName_ is referred to by its identifier and is not embedded in the _PersonalInformation_, which allows the same name to be referred to by several resources and allows the rendering of the name to be governed by the display preferences of its owner.
+
+=== Memorable dates
+
+A _MemorableDate_ (<<data-types>>) commemorates a date of the person. The date of birth and the date of a marriage or of another anniversary are each recorded as a _MemorableDate_, and the `description` states which date is commemorated. Where the person or the directory does not disclose the year of a date of birth, the `date` is given with its year unspecified, as specified in <<ISO8601-2>>.
+
+=== Sensitive information
+
+The `gender`, the `memorableDates`, the `photos` and the `biography` are personal data whose disclosure is subject to the consent of the person in many jurisdictions. They are grouped in the _PersonalInformation_ and are held apart from the means of contact (<<contact>>), so that a directory is able to serve the means of contact of a person without serving the _personal information_ of the person (<<privacy>>).

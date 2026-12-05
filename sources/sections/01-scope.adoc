@@ -1,3 +1,39 @@
+[[scope]]
+
 == Scope
 
-TODO: Describe the scope of this document.
+This document specifies the _Common Profile_, a reference model for the personal and organizational information of directories of persons and organizations, suitable for machine encoding, for digital storage and transmission, and for interchange between systems.
+
+Specifically, this document specifies:
+
+* the personal profile, which carries the personal information of a person, the means of contacting the person, the affiliations of the person to organizations together with the roles held in them, and the qualifications and the publications of the person (<<profile>>);
+
+* the personal information of a person, comprising the personal name of the person, memorable dates, the gender, the languages spoken by the person, photographs and a biography (<<personal-information>>);
+
+* the means of contact of a person, of an organization and of an affiliation role, comprising email addresses, telephone numbers, presence messaging addresses, locating addresses and websites (<<contact>>);
+
+* the affiliation of a person to organizations, the roles held by the person within an affiliation, the validity of an affiliation role, and the availability of the person in an affiliation role (<<affiliation>>);
+
+* the model of an organization as the counterparty of an affiliation and as the subject of an organizational profile, comprising the identifying information of the organization, the superior organization and the means of contact (<<organization>>);
+
+* the classes by which the personal profile carries the qualifications and the publications of a person (<<qualification>>, <<publication>>);
+
+* the basic data types on which these models are built, including the localized text and the validity (<<data-types>>); and
+
+* the representation of these models in JSON-LD, in which every resource of a profile is a linked document (<<jsonld>>).
+
+The following are excluded from the scope of this document:
+
+* the structure of personal names, which is specified in <<structured-names>>;
+
+* the digital address models by which a postal address is represented with its structure intact, which are specified in <<ISO19160-6>>;
+
+* the requirements on, the compliance specifications of and the verification of qualifications, which are the subject of the document of the series on qualification and education;
+
+* the bibliographic description of a publication, which is specified in <<CC6900>>;
+
+* the relationships between persons, the detailed modelling of availability, the representation of the profile in XML and in vFormat, and the requirements on a profile interchange service, each of which is the subject of a further document of the series;
+
+* the authentication of a person, the access control to a profile and the transport security of a profile interchange, which are concerns of the interchange service; and
+
+* the rendering of a profile, the selection of a representation for a display being the only rendering concern that the model addresses (<<display>>).

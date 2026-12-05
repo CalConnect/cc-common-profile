@@ -1,0 +1,37 @@
+@startuml
+
+!include style.uml.inc
+
+class PersonalProfile {
+  +uid: Uid
+}
+
+class PersonalName {
+  +uid: Uid
+}
+
+class Affiliation {
+  +uid: Uid
+}
+
+class AffiliationRole {
+  +uid: Uid
+}
+
+class Organization {
+  +uid: Uid
+}
+
+class AffiliationDisplay {
+  +uid: Uid
+}
+
+PersonalProfile ..> PersonalName : name
+PersonalProfile "1" o-- "0..*" Affiliation : affiliations
+Affiliation "1" *-- "0..*" AffiliationRole : roles
+AffiliationRole "1" o-- "0..*" Organization : organizations >
+Organization "1" o-- "0..1" Organization : parentOrganization >
+AffiliationDisplay "0..*" o-- "1" Affiliation : affiliation
+AffiliationDisplay "0..*" o-- "0..*" Organization : organizations >
+
+@enduml

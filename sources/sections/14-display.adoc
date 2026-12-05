@@ -1,0 +1,23 @@
+[[display]]
+== Representation of a profile for display
+
+=== General
+
+.Resources of a profile
+image::resources.png[]
+
+A _profile_ (<<term-profile>>) holds one set of resources, and its subject is represented by it in several contexts. A person who holds a position in a group of a division of an institute is known to the visitors of the institute by the institute, to the colleagues of the division by the division and the institute, and to the members of the group by all three. The _AffiliationDisplay_ states, for one _Affiliation_ (<<affiliation>>), which of the _Organization_ instances (<<organization>>) named by the roles of the affiliation a rendering of the affiliation names. The several representations of the person, which a vCard cannot carry because a vCard is one card, are each an _AffiliationDisplay_ over the same resources.
+
+=== AffiliationDisplay
+
+The _AffiliationDisplay_ class has the following attributes:
+
+`uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the display within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`affiliation`:: The _Affiliation_ for which the display is defined. The cardinality is `[1]`.
+
+`organizations`:: The _Organization_ instances that the display names. The cardinality is `[0..*]`. The order of the values is significant: the values are ordered from the most specific organization to the most general, as the `organizations` of an _AffiliationRole_ are. Every value is an _Organization_ that is named by an _AffiliationRole_ of the `affiliation`.
+
+=== Selection of a display
+
+The party that maintains a _profile_ decides which _AffiliationDisplay_, if any, is served to which consumer. A consumer that renders an _AffiliationRole_ without an _AffiliationDisplay_ names the _Organization_ instances of the role in their order (<<affiliation>>). <<annex-d>> gives two _AffiliationDisplay_ instances over one affiliation: one names the institute only, and the other names the division and the institute.
