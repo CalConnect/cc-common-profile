@@ -1,0 +1,38 @@
+[[annex-c]]
+[appendix,obligation=informative]
+== Correspondence with the responsible party of ISO 19115-1
+
+=== General
+
+This annex states the correspondence between the responsible-party classes of ISO 19115-1, as specified in <<ISO19115-1>>, and the elements of the _Common Profile_. ISO 19115-1 describes a responsible party with a `CI_Responsibility`, which states the role that the party has for a resource, the extent within which the role holds, and the party itself. The party is a `CI_Individual` or a `CI_Organisation`, and each carries a `CI_Contact`.
+
+<<table-iso19115>> gives the correspondence of each class and attribute of the responsible-party model.
+
+[[table-iso19115]]
+.Correspondence of the responsible-party classes of ISO 19115-1
+[cols="34%,66%",options="header"]
+|===
+| ISO 19115-1 element | Corresponding element of the _Common Profile_
+
+| `CI_Responsibility.role` | No counterpart in the _profile_ (<<term-profile>>). The role code states a function that the party has for a resource, such as `author`, `publisher` or `pointOfContact`. The _Common Profile_ keeps the function on the reference from the resource to the party, as ISO 19115-1 does with the `CI_Responsibility`, and the function forms no part of the _profile_.
+| `CI_Responsibility.extent` | No counterpart in the _profile_, for the same reason.
+| `CI_Individual` | The _Person_ (<<profile>>) that holds an _AffiliationRole_ (<<affiliation>>).
+| `CI_Individual.positionName` | `AffiliationRole.title` (<<affiliation>>).
+| `CI_Individual.name` | The _PersonalName_ (<<personal-information>>).
+| `CI_Individual.contactInfo` | The `contacts` of the _AffiliationRole_ (<<affiliation>>).
+| `CI_Organisation` | The _Organization_ (<<organization>>).
+| `CI_Organisation.name` | `OrganizationalInformation.name` (<<organization>>).
+| `CI_Organisation.logo` | `OrganizationalInformation.logo` (<<organization>>).
+| `CI_Organisation.contactInfo` | The `contacts` of the _Organization_ (<<organization>>).
+| `CI_Organisation.individual` | An _AffiliationRole_ (<<affiliation>>) for each `CI_Individual` that is a member of the `CI_Organisation`.
+| `CI_Contact.address` | A `LocatingAddress` (<<contact>>).
+| `CI_Contact.contactType` | Not retained.
+| `CI_Address.electronicMailAddress` | An `Email` (<<contact>>) for each value. In ISO 19115-1 the email addresses are carried by the `CI_Address`.
+| `CI_Contact.phone` | A `PhoneNumber` (<<contact>>) for each `CI_Telephone`.
+| `CI_Contact.hoursOfService` | An _Availability_ (<<availability>>) of each _Contact_ of the role.
+| `CI_Contact.contactInstructions` | Not retained.
+|===
+
+=== Difference in scope
+
+The responsible-party model of ISO 19115-1 states who is responsible for a resource. The _Common Profile_ states who a person is and how the person is reached. A `CI_Responsibility` that cites a person and an organization is represented in the _Common Profile_ by an _AffiliationRole_ of the person in the organization, and the role code remains with the resource that cites the responsible party.

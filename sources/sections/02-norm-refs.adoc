@@ -1,6 +1,34 @@
 [bibliography]
 == Normative references
 
-* [[[RFC2119,IETF RFC 2119]]]
-* [[[RFC5545,IETF RFC 5545]]]
-* [[[RFC8174,IETF RFC 8174]]]
+The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.
+
+* [[[ISO639,ISO 639 (all parts)]]], _Codes for the representation of names of languages_
+
+* [[[ISO15924,ISO 15924]]], _Information and documentation -- Codes for the representation of names of scripts_
+
+* [[[ISO3166,ISO 3166 (all parts)]]], _Codes for the representation of names of countries and their subdivisions_
+
+* [[[ISO8601-1,ISO 8601-1:2019]]], _Date and time -- Representations for information interchange -- Part 1: Basic rules_
+
+* [[[ISO8601-2,ISO 8601-2:2019]]], _Date and time -- Representations for information interchange -- Part 2: Extensions_
+
+* [[[ISO24229,ISO 24229]]], _Information and documentation -- Written-language conversion systems_
+
+* [[[ISO19160-6,ISO 19160-6]]], _Addressing -- Digital interchange models_
+
+* [[[RFC3986,IETF RFC 3986]]], _Uniform Resource Identifier (URI): Generic Syntax_
+
+* [[[RFC5646,IETF RFC 5646]]], _Tags for Identifying Languages (BCP 47)_
+
+* [[[RFC6068,IETF RFC 6068]]], _The 'mailto' URI Scheme_
+
+* [[[RFC3966,IETF RFC 3966]]], _The tel URI for Telephone Numbers_
+
+* [[[RFC8259,IETF RFC 8259]]], _The JavaScript Object Notation (JSON) Data Interchange Format_
+
+* [[[JSON-LD11,W3C JSON-LD 1.1]]], _JSON-LD 1.1: A JSON-based Serialization for Linked Data_
+
+* [[[structured-names,CC XXXXX]]], _Computer applications in terminology -- Naming -- Structure of personal names_
+
+* [[[CC6900,CC 6900]]], _Information and documentation -- Bibliographic reference model and serialization_

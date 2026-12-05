@@ -1,0 +1,36 @@
+@startuml
+
+!include style.uml.inc
+
+class Organization {
+  +uid: Uid
+}
+
+class Qualification {
+  +uid: Uid
+  +name: InternationalizedString
+}
+
+class QualificationScheme {
+  +uid: Uid
+  +name: InternationalizedString
+  +description: InternationalizedString
+  +logos: Image[0..*]
+}
+
+class QualificationRequirement {
+}
+
+class ComplianceSpecification {
+  +uid: Uid
+  +name: InternationalizedString
+  +description: InternationalizedString
+}
+
+Qualification "1" o-- "1..*" Organization : awardingOrganizations >
+Qualification "1" o-- "1..*" QualificationScheme : schemes >
+QualificationScheme "1" o-- "0..*" Qualification : qualifications >
+QualificationScheme "1" *-- "0..*" QualificationRequirement
+QualificationScheme "1" *-- "0..*" ComplianceSpecification
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+
+!include style.uml.inc
+
+class Organization {
+  +uid: Uid
+}
+
+class OrganizationalInformation {
+  +name: InternationalizedString
+  +legalName: InternationalizedString
+  +abbreviation: InternationalizedString
+  +description: InternationalizedString
+  +type: String
+  +logo: Image[0..*]
+}
+
+class MemorableDate {
+  +date: DateTime
+  +description: InternationalizedString
+}
+
+class Contact {
+}
+
+Organization "1" *-- "0..1" OrganizationalInformation
+Organization "1" *-- "0..*" Contact
+Organization "1" *-- "0..*" MemorableDate
+Organization "1" o-- "0..1" Organization : parent >
+
+@enduml

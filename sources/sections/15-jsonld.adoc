@@ -1,0 +1,150 @@
+[[jsonld]]
+== Representation in JSON-LD
+
+=== General
+
+The JSON-LD representation is the reference serialization of the model. The model is independent of this serialization: an implementation conforms to the model if it represents every class and attribute of the model with the stated types and cardinalities, whatever its serialization (<<conformance>>). The JSON-LD representation demonstrates that the model is representable without loss in a linked-data format, and it serves as the equivalence target for other serializations.
+
+The representation follows JSON-LD 1.1, as specified in <<JSON-LD11>>, and JSON, as specified in <<RFC8259>>. Each resource of a _profile_ (<<term-profile>>) is a JSON-LD document: a JSON object whose `@context` names the class of the resource and whose `@id` carries the `uid` of the resource. A resource refers to another resource by writing the `uid` of that resource as a JSON string. An embedded object is a JSON object that is nested in the resource that carries it and whose `@type` names its class. <<annex-d>> gives the documents of one profile in full.
+
+[[contexts]]
+=== Contexts
+
+The context of a document identifies the class of the resource and binds the member names of the document to the vocabulary of the _Common Profile_. The context IRI of a class is formed from the base IRI `https://commonprofile.org/jsonld/profile/` and the name of the context. <<table-contexts>> gives the context of each class of resource.
+
+[[table-contexts]]
+.Context IRIs of the classes of resource
+[cols="32%,38%,30%",options="header"]
+|===
+| Class | Context IRI | Specified in
+
+| _Person_ (<<profile>>) | `https://commonprofile.org/jsonld/profile/personalProfile` | This document
+| _PersonalName_ (<<personal-information>>) | `https://commonprofile.org/jsonld/profile/personalName` | <<structured-names>>
+| _Affiliation_ (<<affiliation>>) | `https://commonprofile.org/jsonld/profile/affiliation` | This document
+| _AffiliationRole_ (<<affiliation>>) | `https://commonprofile.org/jsonld/profile/affiliationRole` | This document
+| _Organization_ (<<organization>>) | `https://commonprofile.org/jsonld/profile/organization` | This document
+| _AffiliationDisplay_ (<<display>>) | `https://commonprofile.org/jsonld/profile/affiliationDisplay` | This document
+| _Qualification_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/qualification` | This document
+| _QualificationScheme_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/qualificationScheme` | This document
+| _ComplianceSpecification_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/complianceSpecification` | This document
+|===
+
+The context of the _Person_ is named `personalProfile`, after the _personal profile_ (<<term-personal-profile>>) that it represents. The class of an embedded object is named by the `@type` of the object, whose value is the name of the class, as in `"@type": "PhoneNumber"`.
+
+[[members]]
+=== Members of a resource
+
+The members of a document of each class are given in <<table-person>> to <<table-compliance>>. A member whose cardinality is `[0..*]` carries a JSON array, which is present only where the attribute has at least one value. A member whose cardinality is `[1]` or `[1..n]` is present in every document of the class.
+
+[[table-person]]
+.Members of a personal profile
+[cols="27%,33%,40%",options="header"]
+|===
+| Member | Value | Meaning
+
+| `@context` | context IRI | The context of the _Person_ (<<table-contexts>>).
+| `@id` | `Uid` | The `uid` of the _Person_.
+| `name` | `Uid` | The `uid` of the _PersonalName_ of the person, which is a document of its own.
+| `personalInformation` | embedded _PersonalInformation_ | The _PersonalInformation_ of the person without its `name`, which the `name` member carries.
+| `contacts` | array of embedded _Contact_ | The `contacts` of the _Person_ (<<profile>>), in their order.
+| `affiliations` | array of `Uid` | The `uid` of each _Affiliation_ of the person.
+| `qualifications` | array of `Uid` | The `uid` of each _Qualification_ of the person.
+| `publications` | array of `Uid` | The identifier of the _BibliographicItem_ (<<publication>>) of each _Publication_ of the person.
+|===
+
+An embedded _PersonalInformation_ object has the `@type` `PersonalInformation` and the members `gender`, `biography`, `spokenLanguages`, `photos` and `memorableDates`, whose values are those of the attributes of the _PersonalInformation_ (<<personal-information>>).
+
+[[table-affiliation]]
+.Members of an affiliation and of an affiliation role
+[cols="27%,33%,40%",options="header"]
+|===
+| Member | Value | Meaning
+
+| `@context` | context IRI | The context of the _Affiliation_ or of the _AffiliationRole_.
+| `@id` | `Uid` | The `uid` of the resource.
+| `description` | localized text | The `description` of the _Affiliation_.
+| `roles` | array of `Uid` | The `uid` of each _AffiliationRole_ of the _Affiliation_.
+| `title` | localized text | The `title` of the _AffiliationRole_.
+| `department` | localized text | The `department` of the _AffiliationRole_.
+| `organizations` | array of `Uid` | The `uid` of each _Organization_ of the _AffiliationRole_, from the most specific to the most general (<<affiliation>>).
+| `validity` | embedded _Validity_ | The `validity` of the _AffiliationRole_.
+| `memorableDates` | array of embedded _MemorableDate_ | The `memorableDates` of the _AffiliationRole_.
+| `contacts` | array of embedded _Contact_ | The `contacts` of the _AffiliationRole_, in their order.
+|===
+
+[[table-organization]]
+.Members of an organization
+[cols="27%,33%,40%",options="header"]
+|===
+| Member | Value | Meaning
+
+| `@context` | context IRI | The context of the _Organization_.
+| `@id` | `Uid` | The `uid` of the _Organization_.
+| `name` | localized text | The `name` of the _OrganizationalInformation_.
+| `legalName` | localized text | The `legalName` of the _OrganizationalInformation_.
+| `abbrevName` | localized text | The `abbreviation` of the _OrganizationalInformation_.
+| `description` | localized text | The `description` of the _OrganizationalInformation_.
+| `type` | JSON string | The `type` of the _OrganizationalInformation_.
+| `logo` | array of embedded _Image_ | The `logo` of the _OrganizationalInformation_, in their order.
+| `parentOrganization` | `Uid` | The `uid` of the `parent` of the _Organization_.
+| `contacts` | array of embedded _Contact_ | The `contacts` of the _Organization_, in their order.
+| `memorableDates` | array of embedded _MemorableDate_ | The `memorableDates` of the _Organization_.
+|===
+
+The members of the _OrganizationalInformation_ (<<organization>>) are given on the _Organization_ itself, and the `information` attribute is not a member.
+
+[[table-display-qualification]]
+.Members of an affiliation display, of a qualification, of a qualification scheme and of a compliance specification
+[cols="27%,33%,40%",options="header"]
+|===
+| Member | Value | Meaning
+
+| `@context` | context IRI | The context of the resource.
+| `@id` | `Uid` | The `uid` of the resource.
+| `affiliation` | `Uid` | The `uid` of the _Affiliation_ of an _AffiliationDisplay_.
+| `organizations` | array of `Uid` | The `uid` of each _Organization_ that an _AffiliationDisplay_ names, in their order.
+| `name` | localized text | The `name` of a _Qualification_, of a _QualificationScheme_ or of a _ComplianceSpecification_.
+| `awardingOrganizations` | array of `Uid` | The `uid` of each _Organization_ that granted a _Qualification_.
+| `schemes` | array of `Uid` | The `uid` of each _QualificationScheme_ under which a _Qualification_ was granted.
+| `description` | localized text | The `description` of a _QualificationScheme_ or of a _ComplianceSpecification_.
+| `logos` | array of embedded _Image_ | The `logos` of a _QualificationScheme_.
+| `requirements` | array of embedded _QualificationRequirement_ | The `requirements` of a _QualificationScheme_.
+| `complianceSpecifications` | array of `Uid` | The `uid` of each _ComplianceSpecification_ of a _QualificationScheme_.
+|===
+
+[[table-compliance]]
+.Members of the embedded classes
+[cols="27%,33%,40%",options="header"]
+|===
+| `@type` | Members | Class of each value
+
+| `Email` | `email` | `EmailUri`
+| `PhoneNumber` | `country`, `number` | `Iso3166Code`, `TelephoneUri`
+| `PresenceMessaging` | `uri`, `type` | `Uri`, JSON string
+| `LocatingAddress` | `profileId`, `address` | `Uri`, `DigitalAddress`
+| `Website` | `uri`, `description` | `Uri`, localized text
+| `Availability` | `availableDates`, `availableExclusions` | array of `DateTime`
+| `Validity` | `validFrom`, `validTo` | `DateTime`
+| `MemorableDate` | `date`, `description` | `DateTime`, localized text
+| `Image` | `uri`, `mediaType` | `Uri`, JSON string
+| `LocaleInfo` | `language`, `script`, `transliteration` | `Iso639Code`, `Iso15924Code`, `Iso24229Code`
+| `LocalizedString` | `value`, `locale` | JSON string, embedded _LocaleInfo_
+|===
+
+An embedded object of a class of <<table-compliance>> is written with its `@type` and with the members that have a value. Every embedded _Contact_ may additionally carry the member `availability`, whose value is an array of embedded _Availability_ objects (<<availability>>).
+
+=== Localized text
+
+A member whose value is a localized text is written in one of three forms.
+
+* Where the text is given in one locale and the locale need not be stated, the value is a JSON string.
+* Where the text is given in one locale and the locale shall be stated, the value is an embedded _LocalizedString_ object with the members `value` and `locale`.
+* Where the text is given in several locales, the value is an array of embedded _LocalizedString_ objects, one for each locale, in their order of preference (<<modelling>>).
+
+=== Date and time
+
+A member whose value is a `DateTime` is a JSON string that contains a representation of the date and time as specified in <<ISO8601-1>> or, where a component of the date is unspecified, as specified in <<ISO8601-2>>.
+
+=== Registration of the contexts
+
+CalConnect maintains the context IRIs of <<table-contexts>>. A context IRI, once published, is not changed. A change to the members that a context binds is published under a context IRI that states the version of the context, as `https://commonprofile.org/jsonld/profile/v2/organization`. A profile that shall remain interpretable after a later version of a context has been published names the context IRI that states the version of the context that it uses.

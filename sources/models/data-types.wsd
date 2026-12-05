@@ -1,0 +1,79 @@
+@startuml
+
+!include style.uml.inc
+
+!definelong primitiveType(x)
+rectangle x <<primitiveType>> {
+}
+!enddefinelong
+
+!definelong dataType(x)
+rectangle x <<dataType>> {
+}
+!enddefinelong
+
+primitiveType(String)
+primitiveType(Boolean)
+primitiveType(DateTime)
+dataType(Uri)
+dataType(Uid)
+
+class Gender <<enumeration>> {
+  male
+  female
+  other
+}
+
+class Image {
+  +uri: Uri
+  +mediaType: String
+}
+
+class QuestionAndAnswer {
+  +question: String
+  +answer: String
+}
+
+class Validity {
+  +validFrom: DateTime
+  +validTo: DateTime
+}
+
+class MemorableDate {
+  +date: DateTime
+  +description: InternationalizedString
+}
+
+class LocaleInfo {
+  +language: Iso639Code
+  +script: Iso15924Code
+  +transliteration: Iso24229Code
+}
+
+class LocalizedString {
+  +value: String
+  +locale: LocaleInfo
+}
+
+class InternationalizedString {
+}
+
+InternationalizedString "1" *-- "1..*" LocalizedString : localizedStrings >
+LocalizedString "1" *-- "0..1" LocaleInfo : locale >
+
+String -[hidden]right- Boolean
+Boolean -[hidden]right- DateTime
+DateTime -[hidden]right- Uri
+Uri -[hidden]right- Uid
+
+String -[hidden]down- Gender
+Boolean -[hidden]down- Image
+DateTime -[hidden]down- QuestionAndAnswer
+Uri -[hidden]down- Validity
+Uid -[hidden]down- MemorableDate
+
+MemorableDate -[hidden]right- LocaleInfo
+Validity -[hidden]right- LocalizedString
+QuestionAndAnswer -[hidden]right- InternationalizedString
+
+@enduml

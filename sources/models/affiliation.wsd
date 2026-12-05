@@ -1,0 +1,44 @@
+@startuml
+
+!include style.uml.inc
+
+class Organization {
+  +uid: Uid
+}
+
+class AffiliationRole {
+  +title: InternationalizedString
+  +department: InternationalizedString
+}
+
+class Affiliation {
+  +uid: Uid
+  +description: InternationalizedString
+}
+
+class Validity {
+  +validFrom: DateTime
+  +validTo: DateTime
+}
+
+class MemorableDate {
+  +date: DateTime
+  +description: InternationalizedString
+}
+
+class Contact {
+}
+
+class Availability {
+  +availableDates: DateTime[1..*]
+  +availableExclusions: DateTime[0..*]
+}
+
+Affiliation "1" *-- "0..*" AffiliationRole
+AffiliationRole "1" o-- "0..*" Organization : organizations >
+AffiliationRole "1" *-- "0..1" Validity
+AffiliationRole "1" *-- "0..*" MemorableDate
+AffiliationRole "1" *-- "0..*" Contact
+Contact "1" *-- "0..*" Availability
+
+@enduml

@@ -1,11 +1,4 @@
-# metanorma-release routing configuration.
-# https://github.com/metanorma/metanorma-release
-#
-# Only CalConnect documents (cc-*) are released to standards.calconnect.org.
-# IETF internet-drafts are published through the IETF process, not here.
-#
-# Slug is derived from the document identifier:
-#   CC 51020:2019 → cc-51020-2019
+# metanorma.release.yml — cc-common-profile
 
 documents:
   - pattern: "cc-*"

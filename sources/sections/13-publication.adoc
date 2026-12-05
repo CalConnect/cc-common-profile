@@ -1,0 +1,6 @@
+[[publication]]
+== Publication
+
+The _Publication_ represents a _publication_ (<<term-publication>>): a bibliographic item of which the person is an author, an editor or another contributor.
+
+The _Publication_ class carries no attribute of its own. A _Publication_ is denoted by the _BibliographicItem_ of <<CC6900>> that describes the bibliographic item, and the _Person_ (<<profile>>) refers to that _BibliographicItem_ by its identifier. The bibliographic description of a publication, which includes its contributors and the contribution of each, is thereby given once in the bibliographic model and is not restated in the _profile_ (<<term-profile>>).

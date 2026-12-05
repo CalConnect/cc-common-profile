@@ -2,9 +2,7 @@
 metanorma:
   source:
     files:
-      - sources/cc-XXXXX.adoc
-      - sources/draft-ietf-calext-example-00.adoc
-
+      - sources/cc-xxxxx.adoc
   collection:
-    name: "TODO: Collection name"
+    name: Directory -- Common profile -- Personal and organization information
     organization: CalConnect

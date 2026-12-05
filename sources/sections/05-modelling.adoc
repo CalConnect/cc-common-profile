@@ -1,0 +1,58 @@
+[[modelling]]
+== Modelling
+
+=== Intent
+
+The _Common Profile_ expresses the personal and organizational information of a _directory of profiles_ as a set of resources that refer to one another by their identifiers. The model is designed to carry every property of a vCard, as specified in <<RFC6350>>, and, beyond those properties, to represent the aspects of a person that a vCard cannot represent: several affiliations with the organizations with which the person is affiliated, the roles held in them, the period of each role, and the availability of the person in each role.
+
+The model is a data model. It does not specify a directory service, a protocol by which profiles are exchanged, a means of authenticating a person, or a rendering of a profile. The model records that a resource represents a person; it does not prove that it does.
+
+=== Notation
+
+The model is specified with class diagrams in the notation of the Unified Modeling Language (UML) and with the attribute definitions of each clause.
+
+The name of a class is written in upper camel case, as in `AffiliationRole`, and the name of an attribute in lower camel case, as in `validFrom`. An attribute is stated with its name, its type and its cardinality. A cardinality of `[1]` or `[1..n]` states that the attribute is mandatory. A cardinality of `[0..1]` states that the attribute is optional and single-valued. A cardinality of `[0..*]` states that the attribute is optional and may carry any number of values. Where a clause states that the order of the values of an attribute is significant, the order of the sequence in which the values are given is that order.
+
+A class diagram states with a filled diamond that a class is composed of instances of another class, and with a hollow diamond that a class aggregates instances of another class that exist independently of it. The multiplicity at an end of an association states how many instances of the class at that end take part in the association for each instance of the class at the other end.
+
+=== Resources and embedded objects
+
+The model distinguishes resources from embedded objects. A _resource_ is an instance of a class that has a `uid` attribute: the _Person_ (<<profile>>), the _Affiliation_ and the _AffiliationRole_ (<<affiliation>>), the _Organization_ (<<organization>>), the _Qualification_ and the _QualificationScheme_ (<<qualification>>), the _AffiliationDisplay_ (<<display>>) and the _PersonalName_ (<<structured-names>>). A resource has an identity that is independent of the resource that refers to it. It can be retrieved, updated and granted access to separately from any other resource, and it can be referred to from several resources, which allows an organization to be recorded once and referred to from every affiliation role that is held in it.
+
+An _embedded object_ is an instance of a class that has no `uid` attribute: the _PersonalInformation_ (<<personal-information>>), each specialization of the _Contact_ (<<contact>>), the _Validity_, the _Availability_ and the _MemorableDate_ (<<data-types>>). An embedded object belongs to the one resource that carries it and has no identity apart from it.
+
+[[identifiers]]
+=== Identifiers
+
+The `uid` of a resource is an absolute URI, as specified in <<RFC3986>>. The party that operates a directory mints the identifiers of the resources that the directory holds.
+
+An identifier shall remain stable for the lifetime of its resource. The identifier of a resource does not change when the content of the resource changes, as when an organization is renamed, and an identifier shall not be reused for another resource after the resource that it identified has ceased to exist.
+
+An identifier whose scheme is `http` or `https` allows the resource to be retrieved by dereferencing its identifier, and is recommended in place of an identifier of any other scheme.
+
+It is recommended that the identifiers of the resources of one _profile_ (<<term-profile>>) share a prefix and that the identifier of a resource that belongs to another resource extends the identifier of that other resource. The identifier `https://www.example.org/directory/harold.booth` of a _personal profile_ (<<term-personal-profile>>) and the identifier `https://www.example.org/directory/harold.booth/affiliation/nist` of an affiliation of that profile make apparent, from the identifiers alone, which profile the affiliation belongs to.
+
+=== Localization
+
+Every text of the model is an _InternationalizedString_, which carries one or more _LocalizedString_. Each _LocalizedString_ carries a `value` and, unless its locale is evident from the context in which it is given, a _LocaleInfo_ that states the `language` as a code of <<ISO639>>, the `script` as a code of <<ISO15924>> and, where the text is the result of a written-language conversion, the `transliteration` as a system code of <<ISO24229>>.
+
+Within an _InternationalizedString_, no two _LocalizedString_ carry the same _LocaleInfo_. The order of the _LocalizedString_ of an _InternationalizedString_ is significant: the order is the order of preference of the party that maintains the profile, and the first _LocalizedString_ is the preferred one.
+
+A consumer that presents an _InternationalizedString_ selects the _LocalizedString_ whose _LocaleInfo_ best matches the language preference of the viewer, and, where none matches, the first _LocalizedString_.
+
+=== Time and validity
+
+A point in time is a `DateTime`, which is a representation of a date, of a time of day, or of a date and a time of day, as specified in <<ISO8601-1>>. Where a component of a date is not applicable or not known, as is the year of a birthday that is recorded by its month and day only, the representation of unspecified components of <<ISO8601-2>> is used.
+
+A _Validity_ states the period during which the information that carries it applies. The `validFrom` of a _Validity_ is the date and time at which the information starts to apply, and the `validTo` is the date and time at which the information ceases to apply. An absent `validTo` states that the information applies until the resource that carries it ceases to exist. The absence of a _Validity_ states that the information applies for the whole lifetime of the resource that carries it.
+
+[[context-dependent]]
+=== Context-dependent information
+
+Information that depends on the context in which a person is known is recorded on the _AffiliationRole_ and not on the _Person_. The title, the organizational unit, the means of contact and the availability of a person belong to the role in which the person is reached, and the _Person_ carries only the information that holds irrespective of any affiliation. A person who holds two positions in one organization is reachable under two sets of contact information, and a person who was employed by an organization until a given date keeps that affiliation role, with its validity, beside the roles that the person holds at present.
+
+=== Relationship to other models
+
+The _Common Profile_ is designed as a superset of vCard 4.0, which <<annex-a>> states property by property. <<annex-b>> states the correspondence of the model with JSContact, as specified in <<RFC9553>>, and <<annex-c>> states its correspondence with the responsible-party model of ISO 19115-1, as specified in <<ISO19115-1>>.
+
+The _Organization_ (<<organization>>) corresponds to `org:Organization` of the W3C Organization Ontology, as specified in <<ORG>>, and its `parent` corresponds to `org:subOrganizationOf`. The _Organization_ also corresponds to `Organization` of schema.org, as specified in <<SCHEMAORG>>, and its `parent` corresponds to `subOrganization`. These correspondences are stated for the convenience of consumers that already hold data in these vocabularies; they do not make any requirement of this document.

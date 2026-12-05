@@ -1,0 +1,236 @@
+[[annex-d]]
+[appendix,obligation=informative]
+== Example of a profile in JSON-LD
+
+=== General
+
+This annex gives the documents of one _personal profile_ (<<term-personal-profile>>) in the JSON-LD representation of <<jsonld>>. The profile describes a person who holds one position in a group of a division of an institute and who held a former position in the division. The identifiers of the example are those of the directory of the institute that holds the profile. The example is informative: it illustrates the member names and the value shapes of <<members>> and it does not limit them.
+
+=== Personal profile
+
+The document of the _Person_ (<<profile>>) carries the identifier of the _PersonalName_, the _PersonalInformation_ without the name, and the identifiers of the _Affiliation_ resources of the person. The person has no means of contact that holds irrespective of a position; the means of contact of the person are carried by the current position.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/personalProfile",
+  "@id": "https://nist.gov/directory/harold.booth",
+  "name": "https://nist.gov/directory/harold.booth/name",
+  "personalInformation": {
+    "@type": "PersonalInformation",
+    "spokenLanguages": [
+      { "language": "en" },
+      { "language": "fr" }
+    ]
+  },
+  "affiliations": [
+    "https://nist.gov/directory/harold.booth/affiliation/nist"
+  ]
+}
+----
+
+=== Personal name
+
+The document of the _PersonalName_ is specified in <<structured-names>>. Its members are given here only to show the name as a document of its own.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/personalName",
+  "@id": "https://nist.gov/directory/harold.booth/name",
+  "givenName": [ "Harold" ],
+  "surname": "Booth",
+  "generationalName": "III",
+  "honorific": [ "Dr." ]
+}
+----
+
+=== Affiliation
+
+The document of the _Affiliation_ (<<affiliation>>) carries the identifiers of the two _AffiliationRole_ resources of the person in the institute.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliation",
+  "@id": "https://nist.gov/directory/harold.booth/affiliation/nist",
+  "description": "Employment",
+  "roles": [
+    "https://nist.gov/directory/harold.booth/affiliation/nist/stvm",
+    "https://nist.gov/directory/harold.booth/affiliation/nist/csd-associate"
+  ]
+}
+----
+
+=== Affiliation roles
+
+The current position names the group in which it is held. Its _Validity_ (<<data-types>>) has no `validTo`, which states that the position is held at present. The _PhoneNumber_ of the position carries an _Availability_ (<<availability>>) that states one period during which the person takes calls.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@id": "https://nist.gov/directory/harold.booth/affiliation/nist/stvm",
+  "title": "Computer Scientist",
+  "organizations": [
+    "https://nist.gov/groups/stvm"
+  ],
+  "validity": {
+    "@type": "Validity",
+    "validFrom": "2015-03-01"
+  },
+  "contacts": [
+    {
+      "@type": "PhoneNumber",
+      "country": "US",
+      "number": "tel:+1-301-555-0100",
+      "availability": [
+        {
+          "@type": "Availability",
+          "availableDates": [ "2026-12-07T09:00:00-05:00/2026-12-07T17:00:00-05:00" ],
+          "availableExclusions": [ "2026-12-07T12:00:00-05:00/2026-12-07T13:00:00-05:00" ]
+        }
+      ]
+    }
+  ]
+}
+----
+
+The former position is retained. Its _Validity_ states the period during which it was held, which allows a consumer to state the position of the person at a given date (<<affiliation>>).
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@id": "https://nist.gov/directory/harold.booth/affiliation/nist/csd-associate",
+  "title": "Associate",
+  "organizations": [
+    "https://nist.gov/divisions/csd"
+  ],
+  "validity": {
+    "@type": "Validity",
+    "validFrom": "2010-06-01",
+    "validTo": "2015-02-28"
+  }
+}
+----
+
+=== Organizations
+
+Each _Organization_ (<<organization>>) is a document. The `parentOrganization` of each document names the organization of which it is a part, so that the hierarchy of <<organization>> is stated from the group up to the institute.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@id": "https://nist.gov/groups/stvm",
+  "name": "Security Testing, Validation and Measurement",
+  "abbrevName": "STVM",
+  "type": "group",
+  "parentOrganization": "https://nist.gov/divisions/csd"
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@id": "https://nist.gov/divisions/csd",
+  "name": "Computer Security Division",
+  "abbrevName": "CSD",
+  "type": "division",
+  "parentOrganization": "https://nist.gov/labs/itl"
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@id": "https://nist.gov/labs/itl",
+  "name": "Information Technology Laboratory",
+  "abbrevName": "ITL",
+  "type": "laboratory",
+  "parentOrganization": "https://nist.gov/organization"
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@id": "https://nist.gov/organization",
+  "name": "National Institute of Standards and Technology",
+  "abbrevName": "NIST",
+  "type": "institute",
+  "parentOrganization": "https://www.commerce.gov/organization"
+}
+----
+
+=== Affiliation displays
+
+The two _AffiliationDisplay_ instances (<<display>>) render the same _Affiliation_ in two ways. The first names the institute only. The second names the division and the laboratory and withholds the group.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliationDisplay",
+  "@id": "https://nist.gov/directory/harold.booth/display/institute",
+  "affiliation": "https://nist.gov/directory/harold.booth/affiliation/nist",
+  "organizations": [
+    "https://nist.gov/organization"
+  ]
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/affiliationDisplay",
+  "@id": "https://nist.gov/directory/harold.booth/display/division",
+  "affiliation": "https://nist.gov/directory/harold.booth/affiliation/nist",
+  "organizations": [
+    "https://nist.gov/divisions/csd",
+    "https://nist.gov/labs/itl"
+  ]
+}
+----
+
+=== Qualification
+
+A _Qualification_ (<<qualification>>) names the organizations that granted it and the _QualificationScheme_ instances under which it was granted. The identifiers of this example are those of a directory of the organization that grants the qualification.
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/qualification",
+  "@id": "https://example.org/directory/jane.doe/qualification/pmp",
+  "name": "Project Management Professional",
+  "awardingOrganizations": [
+    "https://example.org/organization"
+  ],
+  "schemes": [
+    "https://example.org/qualification-scheme/pmp"
+  ]
+}
+----
+
+[source,json]
+----
+{
+  "@context": "https://commonprofile.org/jsonld/profile/qualificationScheme",
+  "@id": "https://example.org/qualification-scheme/pmp",
+  "name": "Project Management Professional",
+  "description": "Certification of project management competence.",
+  "logos": [
+    {
+      "@type": "Image",
+      "uri": "https://example.org/images/pmp.png",
+      "mediaType": "image/png"
+    }
+  ],
+  "complianceSpecifications": [
+    "https://example.org/compliance-specification/pmp-examination"
+  ]
+}
+----

@@ -1,0 +1,45 @@
+[[organization]]
+== Organization
+
+=== General
+
+.Organization
+image::organization.png[]
+
+The _Organization_ represents an _organization_ (<<term-organization>>). It is the counterparty of an _AffiliationRole_ (<<affiliation>>), and it is the subject of an _organizational profile_ (<<term-organizational-profile>>) (<<profile>>). An _Organization_ is a resource. It is recorded once and is referred to by every _AffiliationRole_ in which it is held, so that a change of the name of an organization is made in one place.
+
+=== Organization
+
+The _Organization_ class has the following attributes:
+
+`uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the organization within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`information`:: The _OrganizationalInformation_ of the organization. The cardinality is `[0..1]`.
+
+`parent`:: The _Organization_ of which this organization is a part, as the institute of which a division is a part. The cardinality is `[0..1]`.
+
+`contacts`:: The means of contacting the organization, each a _Contact_ (<<contact>>). The cardinality is `[0..*]`. The order of the values is significant (<<contact>>).
+
+`memorableDates`:: The _MemorableDate_ (<<data-types>>) of the organization, such as the date of its foundation. The cardinality is `[0..*]`.
+
+=== OrganizationalInformation
+
+The _OrganizationalInformation_ is an embedded object of the _Organization_. It carries the identifying information of the organization and has the following attributes:
+
+`name`:: The name by which the organization is known, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[1]`. A name that is given in several languages is an _InternationalizedString_ with one _LocalizedString_ for each language.
+
+`legalName`:: The registered legal name of the organization, as an _InternationalizedString_, where it differs from the `name`. The cardinality is `[0..1]`.
+
+`abbreviation`:: The abbreviation by which the organization is known, as an _InternationalizedString_, such as `NIST`. The cardinality is `[0..1]`.
+
+`description`:: A description of the organization, as an _InternationalizedString_. The cardinality is `[0..1]`.
+
+`type`:: The kind of the organization, as a `String`, such as `company`, `government agency`, `university`, `institute`, `division` or `group`. The cardinality is `[0..1]`. A controlled vocabulary of the kinds of organizations is the subject of further study.
+
+`logo`:: The logos of the organization, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is the order of preference of the organization, and the first value is the preferred logo.
+
+=== Organizational hierarchy
+
+The `parent` of an _Organization_ states the hierarchy of organizations from the organization upwards. The chain of `parent` values, followed from an organization to its `parent`, to the `parent` of its `parent` and so on, reaches the root of the hierarchy, unless an _Organization_ records no `parent` before the root is reached.
+
+The `organizations` of an _AffiliationRole_ (<<affiliation>>) state the same hierarchy from the role downwards. The two statements are consistent: each _Organization_ in the `organizations` of an _AffiliationRole_, after the first, is the `parent` of the _Organization_ before it. The _AffiliationDisplay_ (<<display>>) selects, from the organizations of a role, the ones that a rendering of the role names.

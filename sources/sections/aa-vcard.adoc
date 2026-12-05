@@ -1,0 +1,82 @@
+[[annex-a]]
+[appendix,obligation=informative]
+== Correspondence with vCard 4.0
+
+=== General
+
+This annex states the correspondence between the properties and the parameters of vCard 4.0, as specified in <<RFC6350>>, and the elements of the _Common Profile_. The _Common Profile_ is designed as a superset of vCard 4.0: every vCard property either corresponds to an element of the _Common Profile_, is carried out by a model that the _Common Profile_ embeds, or is one that the format needs for its own serialization and that carries no information about the person or the organization.
+
+=== Properties
+
+<<table-vcard-properties>> gives the correspondence of each vCard property.
+
+[[table-vcard-properties]]
+.Correspondence of the vCard properties
+[cols="22%,78%",options="header"]
+|===
+| vCard property | Corresponding element of the _Common Profile_
+
+| `BEGIN`, `END` | Not retained. The two properties delimit a vCard in its text form.
+| `SOURCE` | Not retained. Each resource of a _profile_ (<<term-profile>>) is identified by a `uid`, and a `uid` in the `http` or the `https` scheme is dereferenceable (<<identifiers>>).
+| `KIND` | The class of the resource: the value `individual` corresponds to the _Person_ (<<profile>>) and the value `org` corresponds to the _Organization_ (<<organization>>) as an _organizational profile_ (<<term-organizational-profile>>). A vCard of the kind `group` corresponds to an _Organization_ whose members are _Person_ instances affiliated with it through an _AffiliationRole_ (<<affiliation>>). The kind `location` has no counterpart.
+| `XML` | Not retained. An extension of the _Common Profile_ is made by a context of its own and not by embedding markup (<<contexts>>).
+| `FN` | The rendering of the _PersonalName_ (<<personal-information>>) under the name display profile that applies, as specified in <<structured-names>>.
+| `N` | The components of the _PersonalName_, as specified in <<structured-names>>.
+| `NICKNAME` | The components of the _PersonalName_ of the kind that <<structured-names>> provides for an assumed name.
+| `PHOTO` | `PersonalInformation.photos` (<<personal-information>>).
+| `BDAY` | A `PersonalInformation.memorableDates` element whose date is the date of birth (<<personal-information>>).
+| `ANNIVERSARY` | A `PersonalInformation.memorableDates` element whose `description` states the anniversary that it commemorates (<<personal-information>>).
+| `GENDER` | `PersonalInformation.gender`. The values `M`, `F` and `O` correspond to `male`, `female` and `other`. The values `N` and `U` correspond to the absence of the attribute (<<data-types>>).
+| `ADR` | A `LocatingAddress` (<<contact>>) whose `address` is a `DigitalAddress` of <<ISO19160-6>>. The components of the `ADR` value are carried by the digital address with their structure intact.
+| `TEL` | A `PhoneNumber` (<<contact>>) whose `number` is the value.
+| `EMAIL` | An `Email` (<<contact>>) whose `email` is the value.
+| `IMPP` | A `PresenceMessaging` (<<contact>>) whose `uri` is the value and whose `type` is the scheme of the URI.
+| `LANG` | `PersonalInformation.spokenLanguages` (<<personal-information>>).
+| `TZ` | Not retained. The time zone within which an _Availability_ (<<availability>>) holds is the subject of the document of the series on availability.
+| `GEO` | Not retained. The place at which the subject is located is stated by a `LocatingAddress` (<<contact>>).
+| `TITLE` | `AffiliationRole.title` (<<affiliation>>).
+| `ROLE` | `AffiliationRole.title` (<<affiliation>>). A vCard distinguishes the job title from the function that is performed; the _Common Profile_ records both as the title of the position.
+| `LOGO` | `OrganizationalInformation.logo` (<<organization>>) for a vCard of the kind `org`.
+| `ORG` | `AffiliationRole.organizations` (<<affiliation>>). The `ORG` value lists the organization and its units from the most general to the most specific, and the `organizations` of the _AffiliationRole_ list them from the most specific to the most general.
+| `MEMBER` | A vCard of the kind `group` lists its members. Each member is a _Person_ (<<profile>>) that holds an _AffiliationRole_ (<<affiliation>>) in the _Organization_ (<<organization>>) that represents the group.
+| `RELATED` | The subject of the document of the series on relationships.
+| `CATEGORIES` | Not retained.
+| `NOTE` | Not retained.
+| `PRODID` | Not retained. The property identifies the product that generated the vCard.
+| `REV` | Not retained. The property states the revision of the vCard, which is a fact about the serialization and not about the person.
+| `SOUND` | Not retained.
+| `UID` | The `uid` of the resource (<<identifiers>>).
+| `CLIENTPIDMAP` | Not retained. The property serves the grouping of alternative values, which the _Common Profile_ replaces by several _AffiliationRole_ instances and several _AffiliationDisplay_ instances (<<display>>).
+| `URL` | A `Website` (<<contact>>) whose `uri` is the value.
+| `VERSION` | Not retained. The version of the _Common Profile_ is stated by the version of the contexts that a _profile_ names (<<contexts>>).
+| `KEY` | Not retained. The subject is treated under privacy and security considerations (<<privacy>>).
+| `FBURL`, `CALADRURI`, `CALURI` | Not retained. The three properties serve scheduling and are not properties of a directory of profiles.
+|===
+
+=== Parameters
+
+<<table-vcard-parameters>> gives the correspondence of each vCard parameter.
+
+[[table-vcard-parameters]]
+.Correspondence of the vCard parameters
+[cols="22%,78%",options="header"]
+|===
+| vCard parameter | Corresponding element of the _Common Profile_
+
+| `LANGUAGE` | The `LocaleInfo` of the _LocalizedString_ (<<data-types>>) that carries the value.
+| `VALUE` | Not retained. The parameter selects the data type of the value in the text form of vCard.
+| `PREF` | The order of the values of an attribute, which is the order of preference of the owner of the _profile_ (<<contact>>).
+| `ALTID` | Not retained. Alternative values of one property correspond to several values of the attribute, and alternatives of a kind that the _Common Profile_ models as separate resources correspond to several resources (<<display>>).
+| `PID` | Not retained. The parameter pairs an alternative value with its alternative of another property; the _Common Profile_ keeps the facts that belong to one position together in one _AffiliationRole_ (<<affiliation>>).
+| `TYPE` | For `TEL` and `EMAIL`, the context of the means of contact: the value `work` corresponds to a _Contact_ of the _AffiliationRole_ (<<affiliation>>) and the value `home` corresponds to a _Contact_ of the _Person_ (<<profile>>). The remaining values have no counterpart.
+| `MEDIATYPE` | `Image.mediaType` (<<data-types>>).
+| `CALSCALE` | Not retained. A date of the Gregorian calendar is the default of <<ISO8601-1>>.
+| `SORT-AS` | The sort form of a _PersonalName_, which <<structured-names>> specifies.
+| `GEO` | Not retained.
+| `TZ` | Not retained.
+| `LABEL` | The rendering of the address, which the display templates of <<ISO19160-6>> govern.
+|===
+
+=== Round trip
+
+A vCard is converted into a _personal profile_ (<<term-personal-profile>>) without loss of the information that the vCard carries about the person, with two exceptions. The properties that <<table-vcard-properties>> marks as not retained carry information about the serialization or lie outside the model, and the `TYPE` values that have no counterpart are lost. A _personal profile_ is converted into a vCard with the loss of every element that a vCard cannot carry: the _validity_ (<<term-validity>>) of an _affiliation role_ (<<term-affiliation-role>>), the _Availability_ (<<availability>>), the _AffiliationDisplay_ (<<display>>) and every former _AffiliationRole_. The conversion of a _profile_ that holds several _AffiliationRole_ instances into one vCard writes one `TITLE` and one `ROLE` value for each of them, which a vCard reader is unable to assign to the organization to which each belongs.

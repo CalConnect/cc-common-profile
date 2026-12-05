@@ -1,0 +1,70 @@
+[[contact]]
+== Contact
+
+=== General
+
+.Contact methods
+image::contact.png[]
+
+A _Contact_ is a _contact_ (<<term-contact>>): a means by which a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>) can be reached. The _Contact_ class is abstract. Each specialization of the _Contact_ class carries the attributes of one kind of means of contact.
+
+A _Contact_ is an embedded object of the _Person_ (<<profile>>), of the _AffiliationRole_ (<<affiliation>>) and of the _Organization_ (<<organization>>). Where several _Contact_ of the same kind are carried by one resource, the order of the values is the order of preference of the owner of the profile, and the first value is the preferred one.
+
+=== Email
+
+An _Email_ is an email address.
+
+`email`:: The email address, as an `EmailUri`. The cardinality is `[1]`.
+
+=== PhoneNumber
+
+A _PhoneNumber_ is a telephone number.
+
+`country`:: The country whose numbering plan the telephone number belongs to, as an `Iso3166Code`. The cardinality is `[0..1]`.
+
+`number`:: The telephone number, as a `TelephoneUri`. The cardinality is `[1]`.
+
+The `country` is stated in addition to the `number` because a `TelephoneUri` in global form carries the country code of the number without naming the country, and because a `TelephoneUri` in national form carries no country at all. The `country` allows a consumer to format a number in national form for a caller in another country and allows a directory to be searched by the country of a telephone number.
+
+=== PresenceMessaging
+
+A _PresenceMessaging_ is a presence messaging address: the address at which the subject receives instant messages.
+
+`uri`:: The address, as a `Uri`. The cardinality is `[1]`.
+
+`type`:: The messaging system or the protocol for which the address is valid, as a `String`, such as `xmpp`. The cardinality is `[0..1]`.
+
+=== LocatingAddress
+
+A _LocatingAddress_ is a _locating address_ (<<term-locating-address>>): it states where the subject can be located.
+
+`profileId`:: The identifier of the address _profile_ to which the address conforms, as a `Uri`. The cardinality is `[1]`. The address profiles and their register are specified in <<ISO19160-6>>.
+
+`address`:: The address, as a `DigitalAddress` that conforms to the address profile that the `profileId` identifies. The cardinality is `[1]`.
+
+The address is not recorded as text. The digital address models of <<ISO19160-6>> keep the components of an address with their structure intact, so that an address that is entered in one country is rendered in the format of another country without loss.
+
+=== Website
+
+A _Website_ is a website of the subject.
+
+`uri`:: The address of the website, as a `Uri`. The cardinality is `[1]`.
+
+`description`:: A description of the website, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
+
+[[availability]]
+=== Availability
+
+An _Availability_ is an _availability_ (<<term-availability>>): it states when the subject of a _Contact_ is available through the _Contact_. The office hours that a business card states are an _Availability_.
+
+`availableDates`:: The dates and times at which the subject is available, each a `DateTime`. The cardinality is `[1..*]`.
+
+`availableExclusions`:: The dates and times within the `availableDates` at which the subject is not available, each a `DateTime`. The cardinality is `[0..*]`. A public holiday within a period of weekly office hours is an exclusion.
+
+An _Availability_ is carried by a _Contact_, and not by the _AffiliationRole_ (<<affiliation>>) alone, because the availability of a person depends on the means of contact: the hours at which a person takes telephone calls are not the hours at which the person answers email.
+
+The `Contact` class has the following attribute:
+
+`availability`:: The _Availability_ of the subject through the _Contact_. The cardinality is `[0..*]`.
+
+NOTE: The representation of recurring periods of availability, such as the office hours of every weekday, and of the time zone within which an availability holds is the subject of the document of the series on availability. This document specifies the _Availability_ class as the model carries it.

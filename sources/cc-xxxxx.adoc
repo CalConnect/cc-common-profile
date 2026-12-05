@@ -1,0 +1,73 @@
+= Directory -- Common profile -- Personal and organization information
+:docnumber: XXXXX
+:copyright-year: 2026
+:language: en
+:doctype: standard
+:edition: 1
+:status: working-draft
+:revdate: 2026-12-05
+:published-date: 2026-12-05
+:script: Latn
+:technical-committee: VCARD
+:fullname: Ronald Tse
+:surname: Tse
+:givenname: Ronald
+:toc:
+:stem:
+:xrefstyle: short
+:imagesdir: images
+:docfile: cc-xxxxx.adoc
+:mn-document-class: cc
+:mn-output-extensions: xml,html,pdf,rxl
+:local-cache-only:
+:data-uri-image:
+
+include::sections-cc/00-foreword.adoc[]
+
+include::sections/00-abstract.adoc[]
+
+include::sections/01-intro.adoc[]
+
+include::sections/01-scope.adoc[]
+
+include::sections/02-norm-refs.adoc[]
+
+include::sections/03-terms.adoc[]
+
+include::sections/04-conformance.adoc[]
+
+include::sections/05-modelling.adoc[]
+
+include::sections/06-data-types.adoc[]
+
+include::sections/07-profile.adoc[]
+
+include::sections/08-personal-information.adoc[]
+
+include::sections/09-contact.adoc[]
+
+include::sections/10-affiliation.adoc[]
+
+include::sections/11-organization.adoc[]
+
+include::sections/12-qualification.adoc[]
+
+include::sections/13-publication.adoc[]
+
+include::sections/14-display.adoc[]
+
+include::sections/15-jsonld.adoc[]
+
+include::sections/16-privacy.adoc[]
+
+include::sections/aa-vcard.adoc[]
+
+include::sections/ab-jscontact.adoc[]
+
+include::sections/ac-iso19115.adoc[]
+
+include::sections/ad-examples.adoc[]
+
+include::sections/ae-use-cases.adoc[]
+
+include::sections/99-bibliography.adoc[]

@@ -1,0 +1,45 @@
+[[affiliation]]
+== Affiliation
+
+=== General
+
+.Affiliation
+image::affiliation.png[]
+
+An _Affiliation_ represents an _affiliation_ (<<term-affiliation>>): the association of a person with one or more _organizations_ (<<term-organization>>), comprising the _affiliation roles_ (<<term-affiliation-role>>) that the person holds in the association. An _Affiliation_ is a resource of the _Person_ (<<profile>>). An _Affiliation_ and each _AffiliationRole_ in it is represented by a resource of its own, so that a role can be addressed separately from the person and from the organization.
+
+=== Affiliation
+
+The _Affiliation_ class has the following attributes:
+
+`uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the affiliation within the directory, as a `Uid`. The cardinality is `[1]`.
+
+`description`:: A description of the association, as an _InternationalizedString_ (<<data-types>>). The cardinality is `[0..1]`.
+
+`roles`:: The _AffiliationRole_ held by the person in the affiliation. The cardinality is `[0..*]`. The order of the values is not significant.
+
+The _Affiliation_ carries the description of the association. Every fact that depends on the position held is carried by an _AffiliationRole_, in accordance with the separation of the person, the role and the organization (<<context-dependent>>).
+
+=== AffiliationRole
+
+An _AffiliationRole_ is an _affiliation role_ (<<term-affiliation-role>>): the position that a person holds within an _Affiliation_. An _AffiliationRole_ is composed of its _Validity_, its _MemorableDate_ and its _Contact_, which have no existence apart from the role, and it aggregates the _Organization_ instances in which the position is held, which exist independently of it.
+
+The _AffiliationRole_ class has the following attributes:
+
+`title`:: The title of the position, as an _InternationalizedString_ (<<data-types>>), such as `Computer Scientist` or `Professor`. The cardinality is `[1]`.
+
+`department`:: The organizational unit in which the position is held, as an _InternationalizedString_, where the unit is not recorded as an _Organization_ (<<organization>>) of its own. The cardinality is `[0..1]`.
+
+`organizations`:: The _Organization_ instances in which the position is held. The cardinality is `[0..*]`. The order of the values is significant: the values are ordered from the most specific organization to the most general, as the group, the division and the institute in which a position is held. Each value after the first is the `parent` of the value before it, and the sequence may end before the root of the hierarchy is reached.
+
+`validity`:: The _Validity_ (<<data-types>>) of the role, which states the period during which the person holds the role. The cardinality is `[0..1]`.
+
+`memorableDates`:: The _MemorableDate_ (<<data-types>>) of the role, such as the date of appointment. The cardinality is `[0..*]`.
+
+`contacts`:: The means of contacting the person in the role, each a _Contact_ (<<contact>>). The cardinality is `[0..*]`. The order of the values is significant (<<contact>>). The telephone number, the mailbox and the office address of a position are carried here and not on the _Person_ (<<profile>>).
+
+=== Several roles and former roles
+
+A person who holds several positions in one organization holds several _AffiliationRole_ in one _Affiliation_. A position that the person no longer holds is retained with a _Validity_ whose `validTo` states when the role ended. A consumer that states the roles of a person at a given date and time selects the _AffiliationRole_ whose _Validity_ applies at that date and time: a _Validity_ applies at a date and time if the date and time is not before its `validFrom` and is either before its `validTo` or no `validTo` is given.
+
+The retention of former roles allows a profile to serve the organization in which a person worked at the time of a publication or of a decision, which is the information that a bibliography or a record of a decision requires, beside the organization in which the person works at present.
