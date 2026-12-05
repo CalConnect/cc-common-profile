@@ -1,0 +1,10 @@
+---
+metanorma:
+  source:
+    files:
+      - sources/cc-XXXXX.adoc
+      - sources/draft-ietf-calext-example-00.adoc
+
+  collection:
+    name: "TODO: Collection name"
+    organization: CalConnect

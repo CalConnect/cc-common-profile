@@ -1,0 +1,6 @@
+[bibliography]
+== Normative references
+
+* [[[RFC2119,IETF RFC 2119]]]
+* [[[RFC5545,IETF RFC 5545]]]
+* [[[RFC8174,IETF RFC 8174]]]
