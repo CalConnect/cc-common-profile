@@ -16,7 +16,7 @@ The _Common Profile_ is a reference model for the personal and organizational in
 
 ```
 ├── sources/
-│   ├── cc-xxxxx.adoc          # The document (the number is not yet assigned)
+│   ├── cc-36031.adoc          # The document
 │   ├── sections/              # Clauses and annexes
 │   ├── sections-cc/           # CalConnect foreword
 │   ├── models/                # Class diagrams of the model (PlantUML)

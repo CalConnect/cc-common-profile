@@ -1,5 +1,5 @@
 = Directory -- Common profile -- Personal and organization information
-:docnumber: XXXXX
+:docnumber: 36031
 :copyright-year: 2026
 :language: en
 :doctype: standard
@@ -16,7 +16,7 @@
 :stem:
 :xrefstyle: short
 :imagesdir: images
-:docfile: cc-xxxxx.adoc
+:docfile: cc-36031.adoc
 :mn-document-class: cc
 :mn-output-extensions: xml,html,pdf,rxl
 :local-cache-only:
