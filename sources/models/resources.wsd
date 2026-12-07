@@ -30,7 +30,7 @@ PersonalProfile ..> PersonalName : name
 PersonalProfile "1" o-- "0..*" Affiliation : affiliations
 Affiliation "1" *-- "0..*" AffiliationRole : roles
 AffiliationRole "1" o-- "0..*" Organization : organizations >
-Organization "1" o-- "0..1" Organization : parentOrganization >
+Organization "1" o-- "0..*" Organization : parentOrganization >
 AffiliationDisplay "0..*" o-- "1" Affiliation : affiliation
 AffiliationDisplay "0..*" o-- "0..*" Organization : organizations >
 

@@ -86,19 +86,13 @@ An embedded _PersonalInformation_ object has the `@type` `PersonalInformation` a
 
 | `@context` | context IRI | The context of the _Organization_.
 | `@id` | `Uid` | The `uid` of the _Organization_.
-| `name` | localized text | The `name` of the _OrganizationalInformation_.
-| `legalName` | localized text | The `legalName` of the _OrganizationalInformation_.
-| `abbrevName` | localized text | The `abbreviation` of the _OrganizationalInformation_.
-| `description` | localized text | The `description` of the _OrganizationalInformation_.
-| `type` | JSON string | The `type` of the _OrganizationalInformation_, which is a value of _OrganizationType_ (<<organization-type>>).
-| `logo` | array of embedded _Image_ | The `logo` of the _OrganizationalInformation_, in their order.
-| `location` | embedded _GeographicLocation_ | The `location` of the _OrganizationalInformation_.
-| `parentOrganization` | `Uid` | The `uid` of the `parent` of the _Organization_.
+| `information` | array of embedded _OrganizationalInformation_ | The `information` of the _Organization_, in their order, the information that applies at present first (<<information-over-time>>).
+| `parentOrganization` | array of `Uid` | The `uid` of each `parent` of the _Organization_.
 | `contacts` | array of embedded _Contact_ | The `contacts` of the _Organization_, in their order.
 | `memorableDates` | array of embedded _MemorableDate_ | The `memorableDates` of the _Organization_.
 |===
 
-The members of the _OrganizationalInformation_ (<<organization>>) are given on the _Organization_ itself, and the `information` attribute is not a member.
+An embedded _OrganizationalInformation_ object has the `@type` `OrganizationalInformation` and the members `name`, `legalName`, `abbrevName`, `description`, `type`, `logo`, `location`, `contacts` and `validity`, whose values are those of the attributes of the _OrganizationalInformation_ (<<organization>>); one object carries one entry of `information`.
 
 [[table-relationship]]
 .Members of a relationship
