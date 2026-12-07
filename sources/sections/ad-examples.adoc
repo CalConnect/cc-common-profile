@@ -128,17 +128,22 @@ The former position is retained. Its _Validity_ states the period during which i
 
 === Organizations
 
-Each _Organization_ (<<organization>>) is a document. The `parentOrganization` of each document names the organization of which it is a part, so that the hierarchy of <<organization>> is stated from the group up to the institute.
+Each _Organization_ (<<organization>>) is a document. The `parentOrganization` of each document names the organizations of which it is a part, so that the hierarchy of <<organization>> is stated from the group up to the institute. The `information` of each document states what the organization is called and how it presents itself; the document of the institute shows two entries, for the institute changed its name from the National Bureau of Standards to its present one, and keeps the information of the period before (<<information-over-time>>).
 
 [source,json]
 ----
 {
   "@context": "https://commonprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/groups/stvm",
-  "name": "Security Testing, Validation and Measurement",
-  "abbrevName": "STVM",
-  "type": "group",
-  "parentOrganization": "https://nist.gov/divisions/csd"
+  "information": [
+    {
+      "@type": "OrganizationalInformation",
+      "name": "Security Testing, Validation and Measurement",
+      "abbrevName": "STVM",
+      "type": "group"
+    }
+  ],
+  "parentOrganization": ["https://nist.gov/divisions/csd"]
 }
 ----
 
@@ -147,10 +152,15 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 {
   "@context": "https://commonprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/divisions/csd",
-  "name": "Computer Security Division",
-  "abbrevName": "CSD",
-  "type": "division",
-  "parentOrganization": "https://nist.gov/labs/itl"
+  "information": [
+    {
+      "@type": "OrganizationalInformation",
+      "name": "Computer Security Division",
+      "abbrevName": "CSD",
+      "type": "division"
+    }
+  ],
+  "parentOrganization": ["https://nist.gov/labs/itl"]
 }
 ----
 
@@ -159,10 +169,15 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 {
   "@context": "https://commonprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/labs/itl",
-  "name": "Information Technology Laboratory",
-  "abbrevName": "ITL",
-  "type": "laboratory",
-  "parentOrganization": "https://nist.gov/organization"
+  "information": [
+    {
+      "@type": "OrganizationalInformation",
+      "name": "Information Technology Laboratory",
+      "abbrevName": "ITL",
+      "type": "division"
+    }
+  ],
+  "parentOrganization": ["https://nist.gov/organization"]
 }
 ----
 
@@ -171,10 +186,26 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 {
   "@context": "https://commonprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/organization",
-  "name": "National Institute of Standards and Technology",
-  "abbrevName": "NIST",
-  "type": "institute",
-  "parentOrganization": "https://www.commerce.gov/organization"
+  "information": [
+    {
+      "@type": "OrganizationalInformation",
+      "name": "National Institute of Standards and Technology",
+      "abbrevName": "NIST",
+      "type": "government",
+      "validity": { "validFrom": "1988-08-14" }
+    },
+    {
+      "@type": "OrganizationalInformation",
+      "name": "National Bureau of Standards",
+      "abbrevName": "NBS",
+      "type": "government",
+      "validity": {
+        "validFrom": "1901-03-03",
+        "validTo": "1988-08-14"
+      }
+    }
+  ],
+  "parentOrganization": ["https://www.commerce.gov/organization"]
 }
 ----
 

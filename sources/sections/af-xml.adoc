@@ -21,7 +21,8 @@ This annex states how the model is represented in XML. The representation follow
 | `personalInformation` | `name`, `gender`, `pronouns`, `biography`, `spokenLanguages`, `interests`, `photos`, `location`, `memorableDates` | Child elements
 | `affiliation` | `uid`, `kind`, `description`, `roles` | Attribute and child elements
 | `affiliationRole` | `uid`, `title`, `department`, `organizations`, `validity`, `memorableDates`, `contacts` | Attribute and child elements
-| `organization` | `uid`, `name`, `legalName`, `abbreviation`, `description`, `type`, `logo`, `location`, `parent`, `contacts`, `memorableDates` | Attribute and child elements
+| `organization` | `uid`, `information`, `parent`, `contacts`, `memorableDates` | Attribute and child elements
+| `information` | `name`, `legalName`, `abbreviation`, `description`, `type`, `logo`, `location`, `contacts`, `validity` | Child elements
 | `relationship` | `uid`, `kind`, `other`, `description`, `validity` | Attribute and child elements
 | `qualification` | `uid`, `name`, `description`, `fieldOfStudy`, `awardedOn`, `awardingOrganizations`, `schemes`, `evidence`, `verification` | Attribute and child elements
 | `qualificationScheme` | `uid`, `name`, `description`, `logos`, `owner`, `requirements`, `complianceSpecifications` | Attribute and child elements

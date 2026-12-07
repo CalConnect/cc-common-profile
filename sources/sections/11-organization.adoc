@@ -14,11 +14,11 @@ The _Organization_ class has the following attributes:
 
 `uid`:: The _unique identifier_ (<<term-unique-identifier>>) of the organization within the directory, as a `Uid`. The cardinality is `[1]`.
 
-`information`:: The _OrganizationalInformation_ of the organization. The cardinality is `[0..1]`.
+`information`:: The _OrganizationalInformation_ of the organization, one for each period in which the organization presented itself differently (<<information-over-time>>). The cardinality is `[0..*]`. The order of the values is significant: the information that applies at present is the first value, and the values follow in the reverse order of time.
 
-`parent`:: The _Organization_ of which this organization is a part, as the institute of which a division is a part. The cardinality is `[0..1]`.
+`parent`:: The _Organization_ of which this organization is a part, as the institute of which a division is a part. The cardinality is `[0..*]`. An organization that several organizations establish jointly, such as ISO/IEC JTC 1, states each of them as a `parent`, and no parent is the primary one.
 
-`contacts`:: The means of contacting the organization, each a _Contact_ (<<contact>>). The cardinality is `[0..*]`. The order of the values is significant (<<contact>>).
+`contacts`:: The means of contacting the organization, each a _Contact_ (<<contact>>). The cardinality is `[0..*]`. The order of the values is significant (<<contact>>). The values are the means of contact that apply at present; the means of contact of a period before are carried by the information entry of that period (<<information-over-time>>).
 
 `memorableDates`:: The _MemorableDate_ (<<data-types>>) of the organization, such as the date of its foundation. The cardinality is `[0..*]`.
 
@@ -39,6 +39,19 @@ The _OrganizationalInformation_ is an embedded object of the _Organization_. It 
 `logo`:: The logos of the organization, each an _Image_ (<<data-types>>). The cardinality is `[0..*]`. The order of the values is the order of preference of the organization, and the first value is the preferred logo.
 
 `location`:: The place at which the organization is located, as a _GeographicLocation_ (<<data-types>>). The cardinality is `[0..1]`.
+
+`contacts`:: The means of contacting the organization during the period the information applies in, each a _Contact_ (<<contact>>). The cardinality is `[0..*]`. The order of the values is significant (<<contact>>).
+
+`validity`:: The _Validity_ (<<data-types>>) of the information, which states the period during which it applies. The cardinality is `[0..1]`. Where the `validity` is absent, the information applies at present.
+
+[[information-over-time]]
+=== Information over time
+
+An organization that changes its name, its logo, its address or its means of contact keeps the information it presented before the change: the information that applies from the change on is a new entry of `information`, and the entry it replaces keeps a `validTo` at the change (<<organization>>). The organization therefore states one entry per period of its presentation, in the same manner as a person retains the roles it no longer holds (<<affiliation>>).
+
+A consumer that states the information of an organization at a given date and time selects the entry whose `validity` applies at that date and time: a _Validity_ applies at a date and time if the date and time is not before its `validFrom` and is either before its `validTo` or no `validTo` is given. A consumer that states the information that applies at present selects the first entry.
+
+The `contacts` of the entry are the means of contact of its period; the `contacts` of the _Organization_ repeat the means of contact of the first entry, so that the present means of contact are read without selecting an entry.
 
 [[organization-type]]
 === OrganizationType
@@ -69,6 +82,6 @@ The values `division` and `group` name the place of an organization in the hiera
 [[organizational-hierarchy]]
 === Organizational hierarchy
 
-The `parent` of an _Organization_ states the hierarchy of organizations from the organization upwards. The chain of `parent` values, followed from an organization to its `parent`, to the `parent` of its `parent` and so on, reaches the root of the hierarchy, unless an _Organization_ records no `parent` before the root is reached.
+The `parent` of an _Organization_ states the hierarchy of organizations from the organization upwards. An organization with several `parent` values belongs to each of their hierarchies: following the `parent` values upwards from the organization reaches a root of the hierarchy along each path. The hierarchy has no cycles: no organization is its own ancestor, however far the `parent` values are followed.
 
 The `organizations` of an _AffiliationRole_ (<<affiliation>>) state the same hierarchy from the role downwards. The two statements are consistent: each _Organization_ in the `organizations` of an _AffiliationRole_, after the first, is the `parent` of the _Organization_ before it. The _AffiliationDisplay_ (<<display>>) selects, from the organizations of a role, the ones that a rendering of the role names.

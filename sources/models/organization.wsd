@@ -13,6 +13,9 @@ class OrganizationalInformation {
   +description: InternationalizedString
   +type: String
   +logo: Image[0..*]
+  +location: GeographicLocation
+  +contacts: Contact[0..*]
+  +validity: Validity
 }
 
 class MemorableDate {
@@ -23,9 +26,9 @@ class MemorableDate {
 class Contact {
 }
 
-Organization "1" *-- "0..1" OrganizationalInformation
+Organization "1" *-- "0..*" OrganizationalInformation
 Organization "1" *-- "0..*" Contact
 Organization "1" *-- "0..*" MemorableDate
-Organization "1" o-- "0..1" Organization : parent >
+Organization "1" o-- "0..*" Organization : parent >
 
 @enduml
