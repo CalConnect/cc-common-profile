@@ -1,0 +1,128 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "cp": "https://commonprofile.org/ns/",
+    "Person": "https://commonprofile.org/ns/Person",
+    "PersonalName": "https://commonprofile.org/ns/PersonalName",
+    "PersonalInformation": "https://commonprofile.org/ns/PersonalInformation",
+    "Affiliation": "https://commonprofile.org/ns/Affiliation",
+    "AffiliationRole": "https://commonprofile.org/ns/AffiliationRole",
+    "Organization": "https://commonprofile.org/ns/Organization",
+    "OrganizationalInformation": "https://commonprofile.org/ns/OrganizationalInformation",
+    "Relationship": "https://commonprofile.org/ns/Relationship",
+    "Qualification": "https://commonprofile.org/ns/Qualification",
+    "QualificationScheme": "https://commonprofile.org/ns/QualificationScheme",
+    "ComplianceSpecification": "https://commonprofile.org/ns/ComplianceSpecification",
+    "AffiliationDisplay": "https://commonprofile.org/ns/AffiliationDisplay",
+    "Publication": "https://commonprofile.org/ns/Publication",
+    "Email": "https://commonprofile.org/ns/Email",
+    "PhoneNumber": "https://commonprofile.org/ns/PhoneNumber",
+    "PresenceMessaging": "https://commonprofile.org/ns/PresenceMessaging",
+    "LocatingAddress": "https://commonprofile.org/ns/LocatingAddress",
+    "Website": "https://commonprofile.org/ns/Website",
+    "Availability": "https://commonprofile.org/ns/Availability",
+    "Image": "https://commonprofile.org/ns/Image",
+    "GeographicLocation": "https://commonprofile.org/ns/GeographicLocation",
+    "PublicKey": "https://commonprofile.org/ns/PublicKey",
+    "Validity": "https://commonprofile.org/ns/Validity",
+    "MemorableDate": "https://commonprofile.org/ns/MemorableDate",
+    "QuestionAndAnswer": "https://commonprofile.org/ns/QuestionAndAnswer",
+    "QualificationRequirement": "https://commonprofile.org/ns/QualificationRequirement",
+    "Evidence": "https://commonprofile.org/ns/Evidence",
+    "Verification": "https://commonprofile.org/ns/Verification",
+    "LocaleInfo": "https://commonprofile.org/ns/LocaleInfo",
+    "LocalizedString": "https://commonprofile.org/ns/LocalizedString",
+    "name": {
+      "@id": "https://commonprofile.org/ns/name"
+    },
+    "description": {
+      "@id": "https://commonprofile.org/ns/description"
+    },
+    "type": {
+      "@id": "https://commonprofile.org/ns/type"
+    },
+    "uri": {
+      "@id": "https://commonprofile.org/ns/uri"
+    },
+    "mediaType": {
+      "@id": "https://commonprofile.org/ns/mediaType"
+    },
+    "validity": {
+      "@id": "https://commonprofile.org/ns/validity"
+    },
+    "validFrom": {
+      "@id": "https://commonprofile.org/ns/validFrom"
+    },
+    "validTo": {
+      "@id": "https://commonprofile.org/ns/validTo"
+    },
+    "date": {
+      "@id": "https://commonprofile.org/ns/date"
+    },
+    "location": {
+      "@id": "https://commonprofile.org/ns/location"
+    },
+    "geo": {
+      "@id": "https://commonprofile.org/ns/geo"
+    },
+    "timeZone": {
+      "@id": "https://commonprofile.org/ns/timeZone"
+    },
+    "contacts": {
+      "@id": "https://commonprofile.org/ns/contacts"
+    },
+    "memorableDates": {
+      "@id": "https://commonprofile.org/ns/memorableDates"
+    },
+    "fieldOfStudy": {
+      "@id": "https://commonprofile.org/ns/fieldOfStudy"
+    },
+    "awardedOn": {
+      "@id": "https://commonprofile.org/ns/awardedOn"
+    },
+    "awardingOrganizations": {
+      "@id": "https://commonprofile.org/ns/awardingOrganizations",
+      "@type": "@id"
+    },
+    "schemes": {
+      "@id": "https://commonprofile.org/ns/schemes",
+      "@type": "@id"
+    },
+    "evidence": {
+      "@id": "https://commonprofile.org/ns/evidence"
+    },
+    "verification": {
+      "@id": "https://commonprofile.org/ns/verification"
+    },
+    "issuedBy": {
+      "@id": "https://commonprofile.org/ns/issuedBy",
+      "@type": "@id"
+    },
+    "issuedOn": {
+      "@id": "https://commonprofile.org/ns/issuedOn"
+    },
+    "status": {
+      "@id": "https://commonprofile.org/ns/status"
+    },
+    "verifiedBy": {
+      "@id": "https://commonprofile.org/ns/verifiedBy",
+      "@type": "@id"
+    },
+    "verifiedOn": {
+      "@id": "https://commonprofile.org/ns/verifiedOn"
+    },
+    "method": {
+      "@id": "https://commonprofile.org/ns/method"
+    },
+    "identifier": {
+      "@id": "https://commonprofile.org/ns/identifier"
+    },
+    "optional": {
+      "@id": "https://commonprofile.org/ns/optional"
+    },
+    "satisfiedBy": {
+      "@id": "https://commonprofile.org/ns/satisfiedBy",
+      "@type": "@id"
+    }
+  }
+}

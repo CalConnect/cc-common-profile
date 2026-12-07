@@ -21,9 +21,34 @@ The _Common Profile_ is a reference model for the personal and organizational in
 │   ├── sections-cc/           # CalConnect foreword
 │   ├── models/                # Class diagrams of the model (PlantUML)
 │   └── images/                # Rendered class diagrams
+├── jsonld/profile/            # The JSON-LD contexts of the model (clause 16)
 ├── metanorma.yml
 └── metanorma.release.yml
 ```
+
+== JSON-LD contexts
+
+Clause 16 gives the context IRI of each class of resource. The context documents are held in `jsonld/profile/` and are served at their IRIs, `https://commonprofile.org/jsonld/profile/<name>`, with the content type `application/ld+json`:
+
+[cols="30%,40%,30%",options="header"]
+|===
+| File | Served at | Class
+
+| `jsonld/profile/personalProfile` | `https://commonprofile.org/jsonld/profile/personalProfile` | _Person_
+| `jsonld/profile/personalName` | `https://commonprofile.org/jsonld/profile/personalName` | _PersonalName_
+| `jsonld/profile/affiliation` | `https://commonprofile.org/jsonld/profile/affiliation` | _Affiliation_
+| `jsonld/profile/affiliationRole` | `https://commonprofile.org/jsonld/profile/affiliationRole` | _AffiliationRole_
+| `jsonld/profile/organization` | `https://commonprofile.org/jsonld/profile/organization` | _Organization_
+| `jsonld/profile/relationship` | `https://commonprofile.org/jsonld/profile/relationship` | _Relationship_
+| `jsonld/profile/affiliationDisplay` | `https://commonprofile.org/jsonld/profile/affiliationDisplay` | _AffiliationDisplay_
+| `jsonld/profile/qualification` | `https://commonprofile.org/jsonld/profile/qualification` | _Qualification_
+| `jsonld/profile/qualificationScheme` | `https://commonprofile.org/jsonld/profile/qualificationScheme` | _QualificationScheme_
+| `jsonld/profile/complianceSpecification` | `https://commonprofile.org/jsonld/profile/complianceSpecification` | _ComplianceSpecification_
+|===
+
+Each context binds the member names a document of its class uses, including the members of the embedded objects that the document carries, to the terms of the vocabulary at `https://commonprofile.org/ns/`; the class names that `@type` states are terms of the same vocabulary. A member whose value is the `uid` of another resource is declared `"@type": "@id"`, so that it expands as a reference; a localized text needs no declaration, because it is written as a JSON-LD literal (a JSON string, or an array of `@value` and `@language` objects per clause 16).
+
+The files are named without an extension so that the path of each file is its IRI. A server that serves the directory serves the files at those paths and with the JSON-LD content type; the deployment of `commonprofile.org` is the matter of the programme that publishes this document, and the files here are the source that deployment serves.
 
 == Fetching the document
 
