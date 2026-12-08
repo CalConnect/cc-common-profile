@@ -4,5 +4,5 @@ metanorma:
     files:
       - sources/cc-36031.adoc
   collection:
-    name: Directory -- Common profile -- Personal and organization information
+    name: Directory -- vProfile -- Personal and organization information
     organization: CalConnect

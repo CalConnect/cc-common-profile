@@ -4,7 +4,7 @@
 
 === General
 
-This annex describes the uses to which a directory of _profiles_ (<<term-profile>>) is put. Each use relies on a part of the _Common Profile_ that a directory of contact cards is unable to serve, and each is stated in terms of the elements of the model. The uses are informative.
+This annex describes the uses to which a directory of _profiles_ (<<term-profile>>) is put. Each use relies on a part of the _vProfile_ that a directory of contact cards is unable to serve, and each is stated in terms of the elements of the model. The uses are informative.
 
 === Staff directory of an organization
 

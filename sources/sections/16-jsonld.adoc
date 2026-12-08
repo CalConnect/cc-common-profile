@@ -10,7 +10,7 @@ The representation follows JSON-LD 1.1, as specified in <<JSON-LD11>>, and JSON,
 [[contexts]]
 === Contexts
 
-The context of a document identifies the class of the resource and binds the member names of the document to the vocabulary of the _Common Profile_. The context IRI of a class is formed from the base IRI `https://commonprofile.org/jsonld/profile/` and the name of the context. <<table-contexts>> gives the context of each class of resource.
+The context of a document identifies the class of the resource and binds the member names of the document to the vocabulary of the _vProfile_. The context IRI of a class is formed from the base IRI `https://vprofile.org/jsonld/profile/` and the name of the context. <<table-contexts>> gives the context of each class of resource.
 
 [[table-contexts]]
 .Context IRIs of the classes of resource
@@ -18,16 +18,16 @@ The context of a document identifies the class of the resource and binds the mem
 |===
 | Class | Context IRI | Specified in
 
-| _Person_ (<<profile>>) | `https://commonprofile.org/jsonld/profile/personalProfile` | This document
-| _PersonalName_ (<<personal-information>>) | `https://commonprofile.org/jsonld/profile/personalName` | <<structured-names>>
-| _Affiliation_ (<<affiliation>>) | `https://commonprofile.org/jsonld/profile/affiliation` | This document
-| _AffiliationRole_ (<<affiliation>>) | `https://commonprofile.org/jsonld/profile/affiliationRole` | This document
-| _Organization_ (<<organization>>) | `https://commonprofile.org/jsonld/profile/organization` | This document
-| _Relationship_ (<<relationships>>) | `https://commonprofile.org/jsonld/profile/relationship` | This document
-| _AffiliationDisplay_ (<<display>>) | `https://commonprofile.org/jsonld/profile/affiliationDisplay` | This document
-| _Qualification_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/qualification` | This document
-| _QualificationScheme_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/qualificationScheme` | This document
-| _ComplianceSpecification_ (<<qualification>>) | `https://commonprofile.org/jsonld/profile/complianceSpecification` | This document
+| _Person_ (<<profile>>) | `https://vprofile.org/jsonld/profile/personalProfile` | This document
+| _PersonalName_ (<<personal-information>>) | `https://vprofile.org/jsonld/profile/personalName` | <<structured-names>>
+| _Affiliation_ (<<affiliation>>) | `https://vprofile.org/jsonld/profile/affiliation` | This document
+| _AffiliationRole_ (<<affiliation>>) | `https://vprofile.org/jsonld/profile/affiliationRole` | This document
+| _Organization_ (<<organization>>) | `https://vprofile.org/jsonld/profile/organization` | This document
+| _Relationship_ (<<relationships>>) | `https://vprofile.org/jsonld/profile/relationship` | This document
+| _AffiliationDisplay_ (<<display>>) | `https://vprofile.org/jsonld/profile/affiliationDisplay` | This document
+| _Qualification_ (<<qualification>>) | `https://vprofile.org/jsonld/profile/qualification` | This document
+| _QualificationScheme_ (<<qualification>>) | `https://vprofile.org/jsonld/profile/qualificationScheme` | This document
+| _ComplianceSpecification_ (<<qualification>>) | `https://vprofile.org/jsonld/profile/complianceSpecification` | This document
 |===
 
 The context of the _Person_ is named `personalProfile`, after the _personal profile_ (<<term-personal-profile>>) that it represents. The class of an embedded object is named by the `@type` of the object, whose value is the name of the class, as in `"@type": "PhoneNumber"`.
@@ -175,4 +175,4 @@ A member whose value is a `DateTime` is a JSON string that contains a representa
 
 === Registration of the contexts
 
-CalConnect maintains the context IRIs of <<table-contexts>>. A context IRI, once published, is not changed. A change to the members that a context binds is published under a context IRI that states the version of the context, as `https://commonprofile.org/jsonld/profile/v2/organization`. A _profile_ that shall remain interpretable after a later version of a context has been published names the context IRI that states the version of the context that it uses.
+CalConnect maintains the context IRIs of <<table-contexts>>. A context IRI, once published, is not changed. A change to the members that a context binds is published under a context IRI that states the version of the context, as `https://vprofile.org/jsonld/profile/v2/organization`. A _profile_ that shall remain interpretable after a later version of a context has been published names the context IRI that states the version of the context that it uses.

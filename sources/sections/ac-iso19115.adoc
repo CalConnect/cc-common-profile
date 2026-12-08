@@ -4,7 +4,7 @@
 
 === General
 
-This annex states the correspondence between the responsible-party classes of ISO 19115-1, as specified in <<ISO19115-1>>, and the elements of the _Common Profile_. ISO 19115-1 describes a responsible party with a `CI_Responsibility`, which states the role that the party has for a resource, the extent within which the role holds, and the party itself. The party is a `CI_Individual` or a `CI_Organisation`, and each carries a `CI_Contact`.
+This annex states the correspondence between the responsible-party classes of ISO 19115-1, as specified in <<ISO19115-1>>, and the elements of the _vProfile_. ISO 19115-1 describes a responsible party with a `CI_Responsibility`, which states the role that the party has for a resource, the extent within which the role holds, and the party itself. The party is a `CI_Individual` or a `CI_Organisation`, and each carries a `CI_Contact`.
 
 <<table-iso19115>> gives the correspondence of each class and attribute of the responsible-party model.
 
@@ -12,9 +12,9 @@ This annex states the correspondence between the responsible-party classes of IS
 .Correspondence of the responsible-party classes of ISO 19115-1
 [cols="34%,66%",options="header"]
 |===
-| ISO 19115-1 element | Corresponding element of the _Common Profile_
+| ISO 19115-1 element | Corresponding element of the _vProfile_
 
-| `CI_Responsibility.role` | No counterpart in the _profile_ (<<term-profile>>). The role code states a function that the party has for a resource, such as `author`, `publisher` or `pointOfContact`. The _Common Profile_ keeps the function on the reference from the resource to the party, as ISO 19115-1 does with the `CI_Responsibility`, and the function forms no part of the _profile_.
+| `CI_Responsibility.role` | No counterpart in the _profile_ (<<term-profile>>). The role code states a function that the party has for a resource, such as `author`, `publisher` or `pointOfContact`. The _vProfile_ keeps the function on the reference from the resource to the party, as ISO 19115-1 does with the `CI_Responsibility`, and the function forms no part of the _profile_.
 | `CI_Responsibility.extent` | No counterpart in the _profile_, for the same reason.
 | `CI_Individual` | The _Person_ (<<profile>>) that holds an _AffiliationRole_ (<<affiliation>>).
 | `CI_Individual.positionName` | `AffiliationRole.title` (<<affiliation>>).
@@ -35,4 +35,4 @@ This annex states the correspondence between the responsible-party classes of IS
 
 === Difference in scope
 
-The responsible-party model of ISO 19115-1 states who is responsible for a resource. The _Common Profile_ states who a person is and how the person is reached. A `CI_Responsibility` that cites a person and an organization is represented in the _Common Profile_ by an _AffiliationRole_ of the person in the organization, and the role code remains with the resource that cites the responsible party.
+The responsible-party model of ISO 19115-1 states who is responsible for a resource. The _vProfile_ states who a person is and how the person is reached. A `CI_Responsibility` that cites a person and an organization is represented in the _vProfile_ by an _AffiliationRole_ of the person in the organization, and the role code remains with the resource that cites the responsible party.

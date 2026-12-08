@@ -13,7 +13,7 @@ The document of the _Person_ (<<profile>>) carries the identifier of the _Person
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/personalProfile",
+  "@context": "https://vprofile.org/jsonld/profile/personalProfile",
   "@id": "https://nist.gov/directory/harold.booth",
   "name": "https://nist.gov/directory/harold.booth/name",
   "personalInformation": {
@@ -45,7 +45,7 @@ The document of the _PersonalName_ is specified in <<structured-names>>. Its mem
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/personalName",
+  "@context": "https://vprofile.org/jsonld/profile/personalName",
   "@id": "https://nist.gov/directory/harold.booth/name",
   "givenName": [ "Harold" ],
   "surname": "Booth",
@@ -61,7 +61,7 @@ The document of the _Affiliation_ (<<affiliation>>) carries the identifiers of t
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliation",
+  "@context": "https://vprofile.org/jsonld/profile/affiliation",
   "@id": "https://nist.gov/directory/harold.booth/affiliation/nist",
   "description": "Employment",
   "roles": [
@@ -78,7 +78,7 @@ The current position names the group in which it is held. Its _Validity_ (<<data
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@context": "https://vprofile.org/jsonld/profile/affiliationRole",
   "@id": "https://nist.gov/directory/harold.booth/affiliation/nist/stvm",
   "title": "Computer Scientist",
   "organizations": [
@@ -112,7 +112,7 @@ The former position is retained. Its _Validity_ states the period during which i
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@context": "https://vprofile.org/jsonld/profile/affiliationRole",
   "@id": "https://nist.gov/directory/harold.booth/affiliation/nist/csd-associate",
   "title": "Associate",
   "organizations": [
@@ -133,7 +133,7 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@context": "https://vprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/groups/stvm",
   "information": [
     {
@@ -150,7 +150,7 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@context": "https://vprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/divisions/csd",
   "information": [
     {
@@ -167,7 +167,7 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@context": "https://vprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/labs/itl",
   "information": [
     {
@@ -184,7 +184,7 @@ Each _Organization_ (<<organization>>) is a document. The `parentOrganization` o
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/organization",
+  "@context": "https://vprofile.org/jsonld/profile/organization",
   "@id": "https://nist.gov/organization",
   "information": [
     {
@@ -216,7 +216,7 @@ The two _AffiliationDisplay_ instances (<<display>>) render the same _Affiliatio
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliationDisplay",
+  "@context": "https://vprofile.org/jsonld/profile/affiliationDisplay",
   "@id": "https://nist.gov/directory/harold.booth/display/institute",
   "affiliation": "https://nist.gov/directory/harold.booth/affiliation/nist",
   "organizations": [
@@ -228,7 +228,7 @@ The two _AffiliationDisplay_ instances (<<display>>) render the same _Affiliatio
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliationDisplay",
+  "@context": "https://vprofile.org/jsonld/profile/affiliationDisplay",
   "@id": "https://nist.gov/directory/harold.booth/display/division",
   "affiliation": "https://nist.gov/directory/harold.booth/affiliation/nist",
   "organizations": [
@@ -245,7 +245,7 @@ A _Relationship_ (<<relationships>>) is a document of its own that names the oth
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/relationship",
+  "@context": "https://vprofile.org/jsonld/profile/relationship",
   "@id": "https://nist.gov/directory/harold.booth/relationship/jane-doe",
   "kind": "colleague",
   "other": "https://nist.gov/directory/jane.doe"
@@ -259,7 +259,7 @@ A period of study is an _Affiliation_ (<<affiliation>>) of the kind `education` 
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliation",
+  "@context": "https://vprofile.org/jsonld/profile/affiliation",
   "@id": "https://nist.gov/directory/harold.booth/affiliation/study",
   "kind": "education",
   "roles": [
@@ -271,7 +271,7 @@ A period of study is an _Affiliation_ (<<affiliation>>) of the kind `education` 
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/affiliationRole",
+  "@context": "https://vprofile.org/jsonld/profile/affiliationRole",
   "@id": "https://nist.gov/directory/harold.booth/affiliation/study/physics",
   "title": "Student of physics",
   "organizations": [
@@ -292,7 +292,7 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/qualification",
+  "@context": "https://vprofile.org/jsonld/profile/qualification",
   "@id": "https://example.org/directory/jane.doe/qualification/pmp",
   "name": "Project Management Professional",
   "fieldOfStudy": "Project management",
@@ -331,7 +331,7 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/qualificationScheme",
+  "@context": "https://vprofile.org/jsonld/profile/qualificationScheme",
   "@id": "https://example.org/qualification-scheme/pmp",
   "name": "Project Management Professional",
   "description": "Certification of project management competence.",
@@ -363,7 +363,7 @@ A _Qualification_ (<<qualification>>) names the organizations that granted it an
 [source,json]
 ----
 {
-  "@context": "https://commonprofile.org/jsonld/profile/complianceSpecification",
+  "@context": "https://vprofile.org/jsonld/profile/complianceSpecification",
   "@id": "https://example.org/compliance-specification/pmp-examination",
   "name": "Project management examination",
   "description": "The examination that the scheme prescribes.",

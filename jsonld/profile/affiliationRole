@@ -1,107 +1,107 @@
 {
   "@context": {
     "@version": 1.1,
-    "cp": "https://commonprofile.org/ns/",
-    "Person": "https://commonprofile.org/ns/Person",
-    "PersonalName": "https://commonprofile.org/ns/PersonalName",
-    "PersonalInformation": "https://commonprofile.org/ns/PersonalInformation",
-    "Affiliation": "https://commonprofile.org/ns/Affiliation",
-    "AffiliationRole": "https://commonprofile.org/ns/AffiliationRole",
-    "Organization": "https://commonprofile.org/ns/Organization",
-    "OrganizationalInformation": "https://commonprofile.org/ns/OrganizationalInformation",
-    "Relationship": "https://commonprofile.org/ns/Relationship",
-    "Qualification": "https://commonprofile.org/ns/Qualification",
-    "QualificationScheme": "https://commonprofile.org/ns/QualificationScheme",
-    "ComplianceSpecification": "https://commonprofile.org/ns/ComplianceSpecification",
-    "AffiliationDisplay": "https://commonprofile.org/ns/AffiliationDisplay",
-    "Publication": "https://commonprofile.org/ns/Publication",
-    "Email": "https://commonprofile.org/ns/Email",
-    "PhoneNumber": "https://commonprofile.org/ns/PhoneNumber",
-    "PresenceMessaging": "https://commonprofile.org/ns/PresenceMessaging",
-    "LocatingAddress": "https://commonprofile.org/ns/LocatingAddress",
-    "Website": "https://commonprofile.org/ns/Website",
-    "Availability": "https://commonprofile.org/ns/Availability",
-    "Image": "https://commonprofile.org/ns/Image",
-    "GeographicLocation": "https://commonprofile.org/ns/GeographicLocation",
-    "PublicKey": "https://commonprofile.org/ns/PublicKey",
-    "Validity": "https://commonprofile.org/ns/Validity",
-    "MemorableDate": "https://commonprofile.org/ns/MemorableDate",
-    "QuestionAndAnswer": "https://commonprofile.org/ns/QuestionAndAnswer",
-    "QualificationRequirement": "https://commonprofile.org/ns/QualificationRequirement",
-    "Evidence": "https://commonprofile.org/ns/Evidence",
-    "Verification": "https://commonprofile.org/ns/Verification",
-    "LocaleInfo": "https://commonprofile.org/ns/LocaleInfo",
-    "LocalizedString": "https://commonprofile.org/ns/LocalizedString",
+    "cp": "https://vprofile.org/ns/",
+    "Person": "https://vprofile.org/ns/Person",
+    "PersonalName": "https://vprofile.org/ns/PersonalName",
+    "PersonalInformation": "https://vprofile.org/ns/PersonalInformation",
+    "Affiliation": "https://vprofile.org/ns/Affiliation",
+    "AffiliationRole": "https://vprofile.org/ns/AffiliationRole",
+    "Organization": "https://vprofile.org/ns/Organization",
+    "OrganizationalInformation": "https://vprofile.org/ns/OrganizationalInformation",
+    "Relationship": "https://vprofile.org/ns/Relationship",
+    "Qualification": "https://vprofile.org/ns/Qualification",
+    "QualificationScheme": "https://vprofile.org/ns/QualificationScheme",
+    "ComplianceSpecification": "https://vprofile.org/ns/ComplianceSpecification",
+    "AffiliationDisplay": "https://vprofile.org/ns/AffiliationDisplay",
+    "Publication": "https://vprofile.org/ns/Publication",
+    "Email": "https://vprofile.org/ns/Email",
+    "PhoneNumber": "https://vprofile.org/ns/PhoneNumber",
+    "PresenceMessaging": "https://vprofile.org/ns/PresenceMessaging",
+    "LocatingAddress": "https://vprofile.org/ns/LocatingAddress",
+    "Website": "https://vprofile.org/ns/Website",
+    "Availability": "https://vprofile.org/ns/Availability",
+    "Image": "https://vprofile.org/ns/Image",
+    "GeographicLocation": "https://vprofile.org/ns/GeographicLocation",
+    "PublicKey": "https://vprofile.org/ns/PublicKey",
+    "Validity": "https://vprofile.org/ns/Validity",
+    "MemorableDate": "https://vprofile.org/ns/MemorableDate",
+    "QuestionAndAnswer": "https://vprofile.org/ns/QuestionAndAnswer",
+    "QualificationRequirement": "https://vprofile.org/ns/QualificationRequirement",
+    "Evidence": "https://vprofile.org/ns/Evidence",
+    "Verification": "https://vprofile.org/ns/Verification",
+    "LocaleInfo": "https://vprofile.org/ns/LocaleInfo",
+    "LocalizedString": "https://vprofile.org/ns/LocalizedString",
     "name": {
-      "@id": "https://commonprofile.org/ns/name"
+      "@id": "https://vprofile.org/ns/name"
     },
     "description": {
-      "@id": "https://commonprofile.org/ns/description"
+      "@id": "https://vprofile.org/ns/description"
     },
     "type": {
-      "@id": "https://commonprofile.org/ns/type"
+      "@id": "https://vprofile.org/ns/type"
     },
     "uri": {
-      "@id": "https://commonprofile.org/ns/uri"
+      "@id": "https://vprofile.org/ns/uri"
     },
     "mediaType": {
-      "@id": "https://commonprofile.org/ns/mediaType"
+      "@id": "https://vprofile.org/ns/mediaType"
     },
     "validity": {
-      "@id": "https://commonprofile.org/ns/validity"
+      "@id": "https://vprofile.org/ns/validity"
     },
     "validFrom": {
-      "@id": "https://commonprofile.org/ns/validFrom"
+      "@id": "https://vprofile.org/ns/validFrom"
     },
     "validTo": {
-      "@id": "https://commonprofile.org/ns/validTo"
+      "@id": "https://vprofile.org/ns/validTo"
     },
     "date": {
-      "@id": "https://commonprofile.org/ns/date"
+      "@id": "https://vprofile.org/ns/date"
     },
     "location": {
-      "@id": "https://commonprofile.org/ns/location"
+      "@id": "https://vprofile.org/ns/location"
     },
     "geo": {
-      "@id": "https://commonprofile.org/ns/geo"
+      "@id": "https://vprofile.org/ns/geo"
     },
     "timeZone": {
-      "@id": "https://commonprofile.org/ns/timeZone"
+      "@id": "https://vprofile.org/ns/timeZone"
     },
     "contacts": {
-      "@id": "https://commonprofile.org/ns/contacts"
+      "@id": "https://vprofile.org/ns/contacts"
     },
     "memorableDates": {
-      "@id": "https://commonprofile.org/ns/memorableDates"
+      "@id": "https://vprofile.org/ns/memorableDates"
     },
     "title": {
-      "@id": "https://commonprofile.org/ns/title"
+      "@id": "https://vprofile.org/ns/title"
     },
     "department": {
-      "@id": "https://commonprofile.org/ns/department"
+      "@id": "https://vprofile.org/ns/department"
     },
     "organizations": {
-      "@id": "https://commonprofile.org/ns/organizations",
+      "@id": "https://vprofile.org/ns/organizations",
       "@type": "@id"
     },
     "email": {
-      "@id": "https://commonprofile.org/ns/email"
+      "@id": "https://vprofile.org/ns/email"
     },
     "country": {
-      "@id": "https://commonprofile.org/ns/country"
+      "@id": "https://vprofile.org/ns/country"
     },
     "number": {
-      "@id": "https://commonprofile.org/ns/number"
+      "@id": "https://vprofile.org/ns/number"
     },
     "profileId": {
-      "@id": "https://commonprofile.org/ns/profileId",
+      "@id": "https://vprofile.org/ns/profileId",
       "@type": "@id"
     },
     "address": {
-      "@id": "https://commonprofile.org/ns/address"
+      "@id": "https://vprofile.org/ns/address"
     },
     "availability": {
-      "@id": "https://commonprofile.org/ns/availability"
+      "@id": "https://vprofile.org/ns/availability"
     }
   }
 }

@@ -4,7 +4,7 @@
 
 === General
 
-This annex states the correspondence between the properties and the parameters of vCard 4.0, as specified in <<RFC6350>>, and the elements of the _Common Profile_. The _Common Profile_ is designed as a superset of vCard 4.0: every vCard property either corresponds to an element of the _Common Profile_, is carried out by a model that the _Common Profile_ embeds, or is one that the format needs for its own serialization and that carries no information about the person or the organization. The only properties of vCard 4.0 that have no counterpart in the _Common Profile_ are `SOUND` and the three properties that serve scheduling.
+This annex states the correspondence between the properties and the parameters of vCard 4.0, as specified in <<RFC6350>>, and the elements of the _vProfile_. The _vProfile_ is designed as a superset of vCard 4.0: every vCard property either corresponds to an element of the _vProfile_, is carried out by a model that the _vProfile_ embeds, or is one that the format needs for its own serialization and that carries no information about the person or the organization. The only properties of vCard 4.0 that have no counterpart in the _vProfile_ are `SOUND` and the three properties that serve scheduling.
 
 === Properties
 
@@ -14,12 +14,12 @@ This annex states the correspondence between the properties and the parameters o
 .Correspondence of the vCard properties
 [cols="22%,78%",options="header"]
 |===
-| vCard property | Corresponding element of the _Common Profile_
+| vCard property | Corresponding element of the _vProfile_
 
 | `BEGIN`, `END` | Not retained. The two properties delimit a vCard in its text form.
 | `SOURCE` | The `uid` of the _Person_ (<<profile>>). A `uid` in the `http` or the `https` scheme is dereferenceable, and a request for it returns the document in its current form (<<identifiers>>).
 | `KIND` | The class of the resource: the value `individual` corresponds to the _Person_ (<<profile>>) and the value `org` corresponds to the _Organization_ (<<organization>>) as an _organizational profile_ (<<term-organizational-profile>>). A vCard of the kind `group` corresponds to an _Organization_ whose members are _Person_ instances affiliated with it through an _AffiliationRole_ (<<affiliation>>). The kind `location` has no counterpart.
-| `XML` | Not retained. An extension of the _Common Profile_ is made by a context of its own and not by embedding markup (<<contexts>>).
+| `XML` | Not retained. An extension of the _vProfile_ is made by a context of its own and not by embedding markup (<<contexts>>).
 | `FN` | The rendering of the _PersonalName_ (<<personal-information>>) under the name display profile that applies, as specified in <<structured-names>>.
 | `N` | The components of the _PersonalName_, as specified in <<structured-names>>.
 | `NICKNAME` | The components of the _PersonalName_ of the kind that <<structured-names>> provides for an assumed name.
@@ -35,7 +35,7 @@ This annex states the correspondence between the properties and the parameters o
 | `TZ` | The `timeZone` of the `location` of the _PersonalInformation_ or of the _OrganizationalInformation_ (<<data-types>>), where the value names a time zone. Where the value is a UTC offset, the offset is carried by each date and time to which it applies (<<data-types>>).
 | `GEO` | The `geo` of the `location` of the _PersonalInformation_ or of the _OrganizationalInformation_, as a `GeoUri` (<<data-types>>).
 | `TITLE` | `AffiliationRole.title` (<<affiliation>>).
-| `ROLE` | `AffiliationRole.title` (<<affiliation>>). A vCard distinguishes the job title from the function that is performed; the _Common Profile_ records both as the title of the position.
+| `ROLE` | `AffiliationRole.title` (<<affiliation>>). A vCard distinguishes the job title from the function that is performed; the _vProfile_ records both as the title of the position.
 | `LOGO` | `OrganizationalInformation.logo` (<<organization>>) for a vCard of the kind `org`.
 | `ORG` | `AffiliationRole.organizations` (<<affiliation>>). The `ORG` value lists the organization and its units from the most general to the most specific, and the `organizations` of the _AffiliationRole_ list them from the most specific to the most general.
 | `MEMBER` | A vCard of the kind `group` lists its members. Each member is a _Person_ (<<profile>>) that holds an _AffiliationRole_ (<<affiliation>>) in the _Organization_ (<<organization>>) that represents the group.
@@ -46,9 +46,9 @@ This annex states the correspondence between the properties and the parameters o
 | `REV` | Not retained. The property states the revision of the vCard, which is a fact about the serialization and not about the person. The date and time at which a resource was last updated is stated by the profile interchange service with each resource that it serves (<<interchange>>).
 | `SOUND` | Not retained. The property carries a sound that pronounces the name of the person or the organization, and the model of this document has no class for it.
 | `UID` | The `uid` of the resource (<<identifiers>>).
-| `CLIENTPIDMAP` | Not retained. The property serves the grouping of alternative values, which the _Common Profile_ replaces by several _AffiliationRole_ instances and several _AffiliationDisplay_ instances (<<display>>).
+| `CLIENTPIDMAP` | Not retained. The property serves the grouping of alternative values, which the _vProfile_ replaces by several _AffiliationRole_ instances and several _AffiliationDisplay_ instances (<<display>>).
 | `URL` | A `Website` (<<contact>>) whose `uri` is the value.
-| `VERSION` | Not retained. The version of the _Common Profile_ is stated by the version of the contexts that a _profile_ names (<<contexts>>).
+| `VERSION` | Not retained. The version of the _vProfile_ is stated by the version of the contexts that a _profile_ names (<<contexts>>).
 | `KEY` | `Person.publicKeys` (<<profile>>). The property carries a public key or a certificate of the person, and the _PublicKey_ class carries it (<<data-types>>).
 | `FBURL`, `CALADRURI`, `CALURI` | Not retained. The three properties serve scheduling and are not properties of a directory of profiles.
 |===
@@ -61,13 +61,13 @@ This annex states the correspondence between the properties and the parameters o
 .Correspondence of the vCard parameters
 [cols="22%,78%",options="header"]
 |===
-| vCard parameter | Corresponding element of the _Common Profile_
+| vCard parameter | Corresponding element of the _vProfile_
 
 | `LANGUAGE` | The `LocaleInfo` of the _LocalizedString_ (<<data-types>>) that carries the value.
 | `VALUE` | Not retained. The parameter selects the data type of the value in the text form of vCard.
 | `PREF` | The order of the values of an attribute, which is the order of preference of the owner of the _profile_ (<<contact>>).
-| `ALTID` | Not retained. Alternative values of one property correspond to several values of the attribute, and alternatives of a kind that the _Common Profile_ models as separate resources correspond to several resources (<<display>>).
-| `PID` | Not retained. The parameter pairs an alternative value with its alternative of another property; the _Common Profile_ keeps the facts that belong to one position together in one _AffiliationRole_ (<<affiliation>>).
+| `ALTID` | Not retained. Alternative values of one property correspond to several values of the attribute, and alternatives of a kind that the _vProfile_ models as separate resources correspond to several resources (<<display>>).
+| `PID` | Not retained. The parameter pairs an alternative value with its alternative of another property; the _vProfile_ keeps the facts that belong to one position together in one _AffiliationRole_ (<<affiliation>>).
 | `TYPE` | For `TEL` and `EMAIL`, the context of the means of contact: the value `work` corresponds to a _Contact_ of the _AffiliationRole_ (<<affiliation>>) and the value `home` corresponds to a _Contact_ of the _Person_ (<<profile>>). For `RELATED`, the `kind` of the _Relationship_ (<<relationship-type>>). For `KEY`, the `kind` of the _PublicKey_ (<<data-types>>). The remaining values have no counterpart.
 | `MEDIATYPE` | The `mediaType` of the _Image_, of the _PublicKey_ and of the _Evidence_ (<<data-types>>, <<qualification>>).
 | `CALSCALE` | Not retained. A date of the Gregorian calendar is the default of <<ISO8601-1>>.

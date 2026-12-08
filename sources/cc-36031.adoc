@@ -1,4 +1,4 @@
-= Directory -- Common profile -- Personal and organization information
+= Directory -- vProfile -- Personal and organization information
 :docnumber: 36031
 :copyright-year: 2026
 :language: en

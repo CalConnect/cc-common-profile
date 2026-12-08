@@ -2,7 +2,7 @@
 
 == Scope
 
-This document specifies the _Common Profile_, a reference model for the personal and organizational information of directories of persons and organizations, suitable for machine encoding, for digital storage and transmission, and for interchange between systems.
+This document specifies the _vProfile_, a reference model for the personal and organizational information of directories of persons and organizations, suitable for machine encoding, for digital storage and transmission, and for interchange between systems.
 
 Specifically, this document specifies:
 
