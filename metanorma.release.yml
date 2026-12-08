@@ -1,4 +1,4 @@
-# metanorma.release.yml — cc-common-profile
+# metanorma.release.yml — cc-vprofile
 
 documents:
   - pattern: "cc-*"

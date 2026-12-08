@@ -4,15 +4,15 @@
 
 === General
 
-This annex states the correspondence between the members of a JSContact card, as specified in <<RFC9553>>, and the elements of the _Common Profile_. JSContact is a data model and a JSON format for contact data that is designed to cover the same data as vCard. The _Common Profile_ differs from JSContact in two respects: the _Common Profile_ is a set of linked documents in which the affiliation, the role and the organization are resources of their own, where a JSContact card is one document; and the _Common Profile_ states the _Validity_ (<<term-validity>>) of each _affiliation role_ (<<term-affiliation-role>>) and of each _Relationship_ (<<relationships>>), which a JSContact card does not.
+This annex states the correspondence between the members of a JSContact card, as specified in <<RFC9553>>, and the elements of the _vProfile_. JSContact is a data model and a JSON format for contact data that is designed to cover the same data as vCard. The _vProfile_ differs from JSContact in two respects: the _vProfile_ is a set of linked documents in which the affiliation, the role and the organization are resources of their own, where a JSContact card is one document; and the _vProfile_ states the _Validity_ (<<term-validity>>) of each _affiliation role_ (<<term-affiliation-role>>) and of each _Relationship_ (<<relationships>>), which a JSContact card does not.
 
-<<table-jscontact>> gives the correspondence of each member of a JSContact card. A member of a JSContact card that the table does not list has no counterpart in the _Common Profile_.
+<<table-jscontact>> gives the correspondence of each member of a JSContact card. A member of a JSContact card that the table does not list has no counterpart in the _vProfile_.
 
 [[table-jscontact]]
 .Correspondence of the JSContact members
 [cols="28%,72%",options="header"]
 |===
-| JSContact member | Corresponding element of the _Common Profile_
+| JSContact member | Corresponding element of the _vProfile_
 
 | `@type` | The context of the document (<<contexts>>).
 | `uid` | The `uid` of the _Person_ (<<profile>>).

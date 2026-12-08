@@ -13,8 +13,8 @@ ISO and IEC maintain terminology databases for use in standardization at the fol
 
 set of information that describes a _person_ (<<term-person>>) or an _organization_ (<<term-organization>>) under one identifier, composed of resources that can be addressed separately from one another
 
-[[term-common-profile]]
-=== common profile
+[[term-vprofile]]
+=== vProfile
 
 _profile_ (<<term-profile>>) that represents a _person_ (<<term-person>>) together with the personal information of the person, the _affiliations_ (<<term-affiliation>>) of the person and the _organizations_ (<<term-organization>>) with which the person is affiliated
 
